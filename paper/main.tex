@@ -1,0 +1,628 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}\newcommand{\eps}{\varepsilon}\newcommand{\om}{\omega}\newcommand{\al}{\alpha}\newcommand{\dl}{\delta}
+\newcommand{\ev}[1]{\langle #1\rangle}\newcommand{\hb}{\bar h}\newcommand{\cb}{\bar c}\newcommand{\Kb}{\overline K}
+\newcommand{\cE}{\mathcal E}\newcommand{\Lie}{\mathcal L}\newcommand{\Out}{\mathsf E}\newcommand{\Hp}{\mathcal H^+}
+\newcommand{\cM}{\hat h_M}\newcommand{\cJ}{\hat h_{J,m}}\newcommand{\Lich}{\mathsf L}\newcommand{\HH}{\mathrm{HH}}\newcommand{\Rop}{\mathcal R}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\dv}{\operatorname{div}}\newcommand{\sgn}{\operatorname{sgn}}\newcommand{\Rea}{\operatorname{Re}}\newcommand{\Ima}{\operatorname{Im}}
+\numberwithin{equation}{section}
+\emergencystretch=1.8em\providecommand{\texorpdfstring}[2]{#1}
+\title{\vspace{-14mm}The renormalised source of gravitons on the Schwarzschild metric\\ and the loss of mass at second order}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 31 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Page computed in 1976 how much energy a black hole of mass $M$ radiates as gravitational waves: $\lambda_2/M^2$ with $\lambda_2\approx3.84\cdot10^{-6}$ (Planck units). We ask what this number means for the mean metric in second order perturbation theory of quantum gravity around one Schwarzschild metric. The source in the second order equation is the renormalised mean of the quadratic part of the gauge-fixed quantum equation of motion. It contains ghosts and depends on the gauge. We construct static two-point functions of the metric perturbation and of the ghosts that satisfy the gauge identities exactly and represent a state like Unruh's outside the hole. We prove that the source formed with them is conserved, has no free constant if no length is allowed in the subtraction, and is smooth across the future horizon. Its spherical part carries the energy flux $-\lambda_2/M^2$, and this flux is the same for every static representation of the state, for every linear covariant gauge outside the hole, and for every local subtraction without a preferred direction of time. The reason is short: the flux changes sign under reflection of time, so it is one half of the classical flux of the difference between the state and its mirror image, and in this difference nothing is infinite and the ghosts cancel. The spherically symmetric part of the second order equation then gives a mass function that falls at the rate $\lambda_2/M^2$ at every radius and on the horizon. The number is Page's. Nothing is proved beyond second order, about long times, or about holes formed by a collapse.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\subsection{The question, and what was known}
+A black hole should emit gravitational waves for the same reason for which it emits light \cite{Ha}. Page \cite{Pa76,Pa13} computed the power for a hole without rotation: about two percent of the radiation of his first paper, and $0.000\,003\,836/M^2$ in \cite{Pa13}, in the units $\hbar=c=G=1$. \emph{This number and the physical picture are his, not ours.} One then says that the mass falls at this rate. For light this can be read off from the semiclassical Einstein equation, whose source is the renormalised stress tensor of the light. For gravitational waves it is less clear what the statement means. They are perturbations of the metric itself. They have no local energy density on which all observers agree, and their local quantum theory needs auxiliary fields without physical meaning, the ghosts.
+
+In perturbation theory around a fixed vacuum metric $g$ the question has a definite form. Write the metric as $g+sh+s^2k+\dots$ with $s^2=\hbar$. At first order $h$ is a free quantum field. At second order the mean $\ev k$ obeys a linear equation
+\begin{equation}\label{intro}
+G_1[\ev k]_{ab}=8\pi T_{ab},
+\end{equation}
+where $G_1$ is the linearised Einstein tensor and the source $T$ is quadratic in $h$ and contains the ghosts. It has to be renormalised. Is there such a source for a black hole that radiates into empty space? Is it conserved and regular at the horizon? Does (\ref{intro}) make the mass fall at Page's rate, or does the answer depend on the gauge and on the subtraction?
+
+Many parts of the answer are known, and we use them. Allen, Folacci and Ottewill \cite{AFO} gave the renormalised effective stress tensor of gravitons on vacuum space-times in terms of the graviton two-point function and its Hadamard representation; Allen and Ottewill \cite{AO} studied its dependence on the gauge parameter. The identity between the second order Einstein tensor and the symplectic current of the perturbation is due to Hollands and Wald \cite{HW}; see Hollands, Wald and Zhang \cite{HWZ}, and Mondal and Prabhu \cite{MoP} for quantised perturbations on a horizon. Abramo and Finelli \cite{AbF} studied (\ref{intro}) for classical waves on the Schwarzschild metric in Regge and Wheeler's gauge. The balance law for the Bondi mass with the news operator of the gravitational waves was written down by Bianchi and Paraizo \cite{BP}. The idea that fluctuations of the metric drive the change of a black hole goes back to Candelas and Sciama \cite{CS} and York \cite{Yo}. The quantisation of gravitational perturbations of black holes and their quantum states were studied by Candelas, Chrzanowski and Howard \cite{CCH}, Jensen, McLaughlin and Ottewill \cite{JMO}, Iuliano and Zahn \cite{IZ}, Klein \cite{Kl} and H\"afner and Klein \cite{HK}, in terms of the Weyl scalars. Klein calls the construction of states for linearised gravity on black holes ``a sought-after, yet difficult achievement'', because positivity and gauge invariance are hard to reconcile. Section~\ref{sec:lit} says more.
+
+\subsection{The result}
+Let $g$ be the Schwarzschild metric of mass $M$, $f=1-2M/r$, and let $v$ be the ingoing null coordinate. $N=\{r>r_0\}$ with an $r_0<2M$ close to $2M$ is the outside together with a neighbourhood of the future horizon. For every partial wave with $l\ge2$ (two parities) let $\Gamma_l(M\om)$ be the probability that a wave of frequency $\om$ gets through the potential barrier around the hole, and
+\begin{equation}\label{lam}
+\lambda_2:=2\sum_{l\ge2}\frac{2l+1}{2\pi}\int_0^\infty\frac{\om\,\Gamma_l(\om)}{e^{8\pi\om}-1}\,d\om\approx3.84\cdot10^{-6}.
+\end{equation}
+
+\medskip
+\noindent\textbf{Main theorem.} \emph{(a) There is a pair of static two-point functions, one of the metric perturbation and one of the ghosts, that has the local short-distance form, satisfies the gauge identities exactly, and on the gauge-invariant observables outside the hole is Unruh's state: waves that come from the past horizon are thermal, nothing comes in from infinity. The renormalised source $T$ formed with it is conserved, static, spherically symmetric and smooth on $N$, across the future horizon. If no length is allowed in the subtraction, $T$ has no free constant.}
+
+\emph{(b) For all $r>r_0$ \ $4\pi r^2\,T_v{}^r=-\lambda_2/M^2$. The same number results from every other static pair with the same physical part, in every linear covariant gauge outside the hole, and for every local subtraction that has no preferred direction of time.}
+
+\emph{(c) The spherically symmetric solutions of $G_1[k]=8\pi T$ on $N$ are, up to gauge,}
+\begin{equation}\label{main}
+k=\Bigl(\frac{2m}r-2pf\Bigr)dv^2+2p\,dv\,dr,\qquad m(v,r)=m_0-\frac{\lambda_2}{M^2}\,v+a(r),\qquad p=p(r).
+\end{equation}
+
+\medskip
+$m$ is the change of the mass inside the sphere of radius $r$. So \emph{in second order perturbation theory around one Schwarzschild metric, a hole in this state loses mass by gravitational waves at the rate $\lambda_2/M^2$}, at every radius and at the horizon of the mean metric. The precise statements are Theorems~\ref{T1} to \ref{T4}. At null infinity the same rate follows from the balance law of \cite{BP}, for all states that differ from Unruh's by a finite energy (Proposition~\ref{inf}).
+
+\subsection{What the theorem does not say}\label{sec:not}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{This is not full quantum gravity.} General relativity is used as an effective theory, to second order in $\sqrt\hbar$, around one fixed Schwarzschild metric. That nature reduces to this is an assumption.
+\item \emph{Nothing is said about long times.} The correction (\ref{main}) grows linearly in $v$. It can be trusted at most for $v\ll M^3/\hbar$, that is as long as the mass has hardly changed. We make no statement about higher orders, about a slowly changing background, or about the end of the process.
+\item \emph{No collapse.} The hole is there from the beginning, and the state is static. Inside a star the gravitational waves are coupled to the matter, and there is no closed theory of free gravitons.
+\item \emph{The local values of $T$ have no invariant meaning.} They depend on the gauge; only the flux of the spherical part, and with it the rate, does not. The static functions $a$ and $p$ depend on the representation, we do not compute them, and nothing is said about their growth for $r\to\infty$.
+\item \emph{Unruh's pair is given in the harmonic gauge only near each radius}, on collars that include the horizon. Whether it exists in this gauge on the whole outside is open. We also do not show that there is a positive state with the Hadamard property for the whole region $N$; positivity is proved for observables outside the hole.
+\end{itemize}
+
+\subsection{Idea of the proof}
+\emph{The mirror image.} The subtraction is local and is made from the metric alone, so it does not know a direction of time. Hence the source of the mirror image of a state under $t\to-t$ is the mirror image of the source. The energy flux changes sign. So the flux is one half of the flux of the \emph{difference} between the state and its mirror image. This difference is a smooth function, and nothing has to be subtracted. In a smooth static difference the ghost term cancels exactly against the gauge-dependent part of the metric perturbation (Lemma~\ref{ghost}), up to the linearised Einstein tensor of a static tensor, which carries no flux. What remains is the classical flux.
+
+\emph{Existence outside the hole.} One needs correlation functions that satisfy all gauge identities. We take the commutator functions, which satisfy them, and apply a filter in the frequency that suppresses negative frequencies. A filter in time commutes with every static operator, so all identities stay exact. The price is that the result is not positive on unphysical degrees of freedom. This does no harm: positivity is only needed on observables.
+
+\emph{Regularity at the horizon.} The filter knows nothing about the horizon. There we use the Riemannian (imaginary time) Schwarzschild manifold, on which the horizon is a smooth sphere in the interior. The Green functions of the operators for the metric perturbation and for the ghosts exist there, although the first operator has a negative direction (Gross, Perry and Yaffe \cite{GPY}) and three zero modes, the displacements of the hole. Continued to real time they give the state of Hartle and Hawking \cite{HH}, after the removal of two constants that belong to fluctuations of the mass and of the angular momentum. Unruh's state differs from it by a smooth function.
+
+\subsection{What is quoted and not proved here}\label{sec:quoted}
+(1) The reduction of the linearised vacuum equations on the Schwarzschild metric to one wave equation for each partial wave \cite{RW,Ze,Mon,MP}, in the form (Q1), (Q2) of Section~\ref{sec:states}. (2) Standard facts on Hadamard's parametrix, among them the convergence of its series for a real-analytic metric, and on wave front sets \cite{Ra,SV}. (3) Two identities for the action of general relativity \cite{IW,HW}, for even parity in Lemma~\ref{classflux}. (4) Analyticity of solutions of elliptic equations with analytic coefficients. (5) In Proposition~\ref{inf} Bondi's law of mass loss. All proofs are by hand. A program (Section~\ref{sec:num}) repeats several of the calculations in exact arithmetic; no proof depends on it.
+
+\subsection{Further literature}\label{sec:lit}
+\emph{The source.} Of \cite{AFO,AO} we know only the abstracts, and what Negro and Patil \cite{NP} write about \cite{AFO}. According to these texts \cite{AFO} defines the source as the variation of the one-loop effective action, for vacuum space-times with a cosmological constant, expresses it through the graviton two-point function, and discusses the identities between the graviton and the ghost two-point functions. It treats two effective actions, the standard one and the one of Vilkovisky and DeWitt. We believe that our source is theirs for the standard one, in the harmonic gauge and for cosmological constant zero; Proposition~\ref{eff} proves that ours is the variation of the gauge-fixed quadratic action. Our Lemma~\ref{const} may be contained in \cite{AFO} in substance. According to its abstract \cite{AO} shows by ``simple arguments'' that the renormalised tensor does not depend on the gauge-fixing parameter. We prove only the weaker statement that we need, on the flux. For the tensor itself our formulas point the other way: the proof of Lemma~\ref{ghost} suggests that a change of the gauge parameter changes $T$, up to local terms, by $G_1[Z]/8\pi$ with a static $Z$, and we see no reason why this should be zero. We cannot resolve this before reading \cite{AO}. \cite{NP} carry out the renormalisation for cosmology. One-loop counterterms of quantum gravity are in 't~Hooft and Veltman \cite{TV}, and with a cosmological constant in Christensen and Duff \cite{CD}. An approximate stress tensor of a conformal field of spin two around a hole in equilibrium was used as a source by Hochberg and Sushkov \cite{HoS}; that is a different field.
+
+\emph{States for the metric perturbation.} Fewster and Hunt \cite{FH} construct the algebra of observables. Benini, Dappiaggi and Murro \cite{BDM} obtain Hadamard states for certain observables of linearised gravity on asymptotically flat vacuum space-times from null infinity. G\'erard, Murro and Wrochna \cite{GMW} use a rotation to imaginary time near a Cauchy surface and find smooth obstructions to gauge invariance and positivity; G\'erard \cite{Ge} treats compact Cauchy surfaces, G\'erard and Wrochna \cite{GW} de Sitter space, and G\'erard, Molodyk and Wrochna \cite{GMoW} asymptotically flat metrics on $\R^4$. None of the four abstracts names the Schwarzschild metric. The method of \cite{GMW} works near a Cauchy surface of a general background, but with the obstructions just mentioned. H\"afner and Klein \cite{HK} construct Unruh's state for the Weyl scalars of all subextremal Kerr metrics, positive and with the Hadamard property up to the inner horizon. On the side of the state this is much more than what we do; there is no metric perturbation and no source. The general theory of perturbative quantum gravity on a background is in Brunetti, Fredenhagen and Rejzner \cite{BFR}; we see equation (\ref{mean}) below as its lowest order in our case.
+
+\emph{Mass loss.} In \cite{BP} the balance law at null infinity is evaluated for a spherically symmetric scalar field, where the gravitational part is zero; Bianchi, Brandsema, Czuprynski and Paraizo \cite{BBCP} use the flux of \cite{BP} for bounds on the lifetime. Good and Linder \cite{GL} derive a Planck spectrum for the classical quadrupole radiation of moving masses, without a horizon. For a scalar field \cite{I} and for light \cite{IL} we have constructed approximate solutions of the semiclassical Einstein equation for a time in which the mass changes by a factor. Gravitational waves were left out there. The present paper does not fill this gap, since it covers only times in which the mass hardly changes.
+
+(Of \cite{AFO,AO,AAD,AA,BBCP,BDM,Be,BFR,CCH,CD,CS,FH,FT,Ge,GL,GMS,GMW,GPY,GS,GW,HH,Ha,HoS,HW,HWZ,IZ,JMO,Kl,Pa76,TV,Yo} we know the abstracts only, or what others write about them; of \cite{Ch,IW,MP,Mon,RW,Ra,SV,Ze} we quote well-known results. Of \cite{AbF,BP,GMoW,Pa13} we read the text, of \cite{HK,MoP,NP} parts.) We make no statement about priority; Section~\ref{sec:search} says what was searched.
+
+\section{Setting and theorems}\label{sec:set}
+\subsection{Conventions}
+$g=-f\,dt^2+f^{-1}dr^2+r^2d\Omega^2$, $f=1-2M/r$, $dy=dr/f$, $v=t+y$, $u=t-y$, $\xi=\partial_t=\partial_v$. $\Out=\{r>2M\}$ is the outside, $N=\{r>r_0\}$ in the coordinates $(v,r)$ with $0<r_0<2M$, $\Hp$ the future horizon $r=2M$ in $N$, and $\Theta(t)=-t$ on $\Out$. On $N$ the metric is $-f\,dv^2+2\,dv\,dr+r^2d\Omega^2$.
+
+For a symmetric tensor $h$ let $\hb_{ab}=h_{ab}-\frac12g_{ab}h_c{}^c$ and $F_a[h]=D^b\hb_{ab}$. For a vector field $c$ let $(Kc)_{ab}=D_ac_b+D_bc_a=\Lie_cg_{ab}$, $\Kb c=\overline{Kc}$, and $Pk_{ab}=-\frac12(\Box k_{ab}+2R_{acbd}k^{cd})$. As $g$ is Ricci flat, the linearised Einstein tensor is
+\begin{equation}\label{G1}
+\begin{gathered}
+G_1[h]=P\hb+\tfrac12\Kb F[h],\qquad F[Kc]=\Box c,\qquad P(\Kb c)=-\tfrac12\Kb\,\Box c,\\
+G_1[Kc]=0,\qquad D^aG_1[h]_{ab}=0 .
+\end{gathered}
+\end{equation}
+
+It is convenient to work with a density. For a metric $g'$ let $\cE^{ab}(g'):=(\sqrt{-g'}/\sqrt{-g})\,G^{ab}[g']$, a tensor on the background, and expand $\cE(g+sh)=s\,\cE_1[h]+s^2\cE_2[h,h]+O(s^3)$. Then $\cE_1[h]$ is $G_1[h]$ with raised indices, $\cE_2$ is quadratic in $h$ with at most two derivatives, and for $G_1[h]=0$ it is the second order part of the Einstein tensor. For such a tensor $S^{ab}$ and a vector field $Y$ we write $\Lie_YS$ for the Lie derivative of the density $S\sqrt{-g}$, divided by $\sqrt{-g}$.
+
+\emph{Mass and flux.} For a metric with spheres of area $4\pi\rho^2$ the Misner--Sharp mass is $\mu=\frac\rho2(1-|d\rho|^2)$. It is constant for $g$, so its first variation $m[k]$ in the direction of a spherically symmetric $k$ does not change under $k\to k+KY$. From the exact formulas $G_v{}^r=2\mu_v/r^2$, $G_v{}^v=-2\mu_r/r^2$ (in coordinates with $\rho=r$)
+\begin{equation}\label{mk}
+\partial_vm[k]=\tfrac12r^2G_1[k]_v{}^r,\qquad\partial_rm[k]=-\tfrac12r^2G_1[k]_v{}^v .
+\end{equation}
+For a symmetric tensor $S$ let $\Phi(S):=\int_{S^2}r^2S_t{}^r\,d\Omega=\int_{S^2}r^2S_v{}^r\,d\Omega$, its \emph{flux}. Energy that flows outwards gives $\Phi<0$. If $Z$ is a smooth static tensor, then only its mean over rotations contributes to $\Phi(G_1[Z])$, and by (\ref{mk})
+\begin{equation}\label{noflux}
+\Phi(G_1[Z])=8\pi\,\partial_vm[Z]=0 .
+\end{equation}
+
+\subsection{The mean equation at second order}
+Integrals are taken with the volume of the background. The gauge-fixed action in the harmonic gauge is
+\begin{equation}\label{action}
+S=\frac1{16\pi}\int R(g+h)-\frac1{32\pi}\int F_a[h]F^a[h]+\int\cb^aF_a[\Lie_c(g+h)]
+\end{equation}
+($h$ stands for $sh$; in the first term the volume is the one of $g+h$). Its quadratic part is $-\frac1{32\pi}\int h^{ab}(P\hb)_{ab}+\int\cb^a\Box c_a$. Let $\Delta_2$ and $\Delta_1$ be the commutator functions of the operators $\frac1{16\pi}P\hb$ and $-\Box$ (on covectors), that is the advanced minus the retarded Green function, so that $i\Delta_2(x,x')$ is the commutator of $h(x)$ and $h(x')$. If $h$ is the retarded solution of $\frac1{16\pi}P\hb=J$, then (\ref{G1}) gives $-\Box F[h]=32\pi\dv J$. Integrating by parts, one finds
+\begin{equation}\label{ward}
+F_x\Delta_2(x,x')=\nu\,K_{x'}\Delta_1(x,x'),\qquad\nu=-16\pi .
+\end{equation}
+The size and the sign of $\nu$ play no role below. (The index $x$ or $x'$ says on which argument an operator acts.)
+
+Now take the mean of the equation of motion of $h$ to order $s^2$. In the ghost term $\int\cb^aF_a[\Lie_ch]=-\frac12\int(\Kb\cb)^{ab}(\Lie_ch)_{ab}=\frac12\int(\Lie_c\Kb\cb)^{ab}h_{ab}$. So
+\begin{equation}\label{mean}
+G_1[\ev k]-\tfrac12\Kb F[\ev k]=8\pi T,\qquad 8\pi T:=-\ev{\cE_2[h,h]}+\frac\nu2\,\ev{\Lie_c(\Kb\cb)} .
+\end{equation}
+In the second term $\cb(x)c(x')$ is replaced by the ghost function $W_1(x,x')$ defined below, and then $x'=x$; the sign from the order of the ghosts is contained in $\nu/2=-8\pi$. The coefficient $\nu/2$ is also the one for which $T$ is conserved (Lemma~\ref{cons}). As $T$ is conserved, (\ref{mean}) gives $\Box F[\ev k]=0$. In a state that respects the gauge identities $F[\ev k]=0$, and this is equation (\ref{intro}). Matter fields of order $s$ add their stress tensors to $T$; there is no mixed term at this order.
+
+\subsection{Static pairs and their source}\label{sec:pairs}
+Let $\sigma(x,x')$ be the signed square of the geodesic distance. The symmetric Hadamard parametrices are
+\begin{equation}\label{had}
+H_i=\frac1{4\pi^2}\Bigl(\frac{U_i}\sigma+V_i\ln\frac{|\sigma|}{\ell^2}\Bigr),\qquad i=1,2,
+\end{equation}
+with the usual local covariant bitensors $U_i$ and $V_i=\sum_nV_{i,n}\sigma^n$ for the two operators above. The series converges near the diagonal, because the metric $g$ is real-analytic. For the derivatives at $x=x'$ that are used below one may cut it off at a sufficiently high $n$. $\ell$ is a length.
+
+A \emph{collar} is a set of pairs $(x,x')$ with $r,r'$ in an open interval $J$, any angles, and $|t-t'|<\eps$ (or $|v-v'|<\eps$ if $J$ contains $2M$). A function of $(x,x')$ is \emph{static} if it is invariant under a common shift of the two times. A \emph{static pair} on $\Out\times\Out$ or on a collar is $W=(W_2,W_1)$, a symmetric bitensor $W_2(x,x')$ for $h(x)h(x')$ and a bi-covector $W_1(x,x')$ for $\cb(x)c(x')$, such that
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(P1)] $W_i-H_i$ is smooth near $x=x'$, and $W_i$ is smooth where $x$ and $x'$ are not joined by a light ray;
+\item[(P2)] $\Box W_1=0$ in both arguments, and $G_{1,x}W_2=\frac\nu2\,\Kb_xK_{x'}W_1$, and the same with $x,x'$ exchanged;
+\item[(P3)] $W$ is static and invariant under $O(3)$.
+\end{itemize}
+The $W_i$ stand for the symmetric parts of two-point functions; the antisymmetric parts are $\frac i2\Delta_i$ in every state. Positivity is not part of the definition, it is asked only of observables. The pair is \emph{in the harmonic gauge} if $P\overline{W}_2=0$ and $F_xW_2=\nu K_{x'}W_1$; by (\ref{G1}) this implies the second part of (P2). Condition (P2) is weaker, and it does not mention the gauge: one may add to $W_2$ every smooth static bitensor that solves $G_1=0$ in both arguments.
+
+A tensor is called \emph{local and covariant} if it is a polynomial in the metric, its inverse, the curvature and the covariant derivatives of the curvature. Its coefficients are numbers; if a length is allowed, they may depend on this length.
+
+The \emph{source} $T[W]$ of a static pair is (\ref{mean}), computed with $W_i-H_i$, plus $c_0\,g_{ab}|C|^2$ with a number $c_0$ to be fixed, where $|C|^2=R_{cdef}R^{cdef}=48M^2/r^6$. The mirror image of $W$ is $W\circ\Theta$, the pull-back in both arguments.
+
+\subsection{Partial waves, observables, Unruh's state}\label{sec:states}
+We use two facts from \cite{RW,Ze,Mon,MP}. $Y_{lm}$ are real spherical harmonics with $\int Y_{lm}^2=1$, $X_A=\eps_A{}^BD_BY_{lm}$, $L=l(l+1)$, $n=\frac12(l-1)(l+2)$; the indices $a,b$ refer to $(t,r)$ or $(v,r)$, $A,B$ to the sphere, and $r_a=D_ar$.
+
+(Q1) On a spherically symmetric region a perturbation splits into parts $(l,m)$ of odd and even parity. For $l\ge2$ there is exactly one vector field $Y=Yh$ such that $h'=h-KY$ is in Regge and Wheeler's gauge, and $h\mapsto Y$ is a differential operator with static coefficients that are smooth across $\Hp$. Every solution of $G_1[h]=0$ with $l\ge2$ is $h=\Rop\Psi+KY$ with master functions $\Psi$ that satisfy $\Psi_{tt}-\Psi_{yy}+V\Psi=0$. Here $\Rop$ is
+\begin{align}
+\text{odd:}\quad&h_{aA}=\tfrac12\eps_{ab}D^b(r\Psi)X_A,\label{odd}\\
+\text{even:}\quad&h_{ab}=\Bigl[rD_aD_b\Psi+\frac{2nr}{nr+3M}\,r_{(a}D_{b)}\Psi\Bigr]^{\rm TF}Y_{lm},\nonumber\\
+&h_{AB}=r^2\Omega_{AB}\Bigl[r^aD_a\Psi+\frac{6M^2+3nMr+n(n+1)r^2}{r^2(nr+3M)}\Psi\Bigr]Y_{lm},\label{even}
+\end{align}
+TF meaning the trace-free part in two dimensions. (We brought the known formulas for even parity to this covariant form by hand; Section~\ref{sec:num} describes a test.) All coefficients are smooth for $r>0$, so $\Rop\Psi$ is smooth across $\Hp$ if $\Psi$ is. The potentials are
+\begin{equation}\label{pot}
+V^{\rm odd}=f\Bigl(\frac L{r^2}-\frac{6M}{r^3}\Bigr),\qquad V^{\rm even}=2f\,\frac{n^2(n+1)r^3+3n^2Mr^2+9nM^2r+9M^3}{r^3(nr+3M)^2},
+\end{equation}
+both positive for $r>2M$. For $l=1$, even parity, every solution is $KY$. For $l=1$, odd parity, it is $\dl J\,h_J+KY$, and for $l=0$ it is $\dl M\,h_M+KY$ with constants $\dl J,\dl M$; $h_M=\partial_Mg=\frac2r\,dv^2$, and $h_J$ is the first order change of $g$ to a Kerr metric.
+
+(Q2) With $\phi=\bigl(\frac{(l+2)!}{64\pi\,(l-2)!}\bigr)^{1/2}\Psi$ the symplectic form of $\frac1{16\pi}\int R$ is, for solutions with $l\ge2$ and compact data, the one of free scalar fields $\phi^A$ on the line with the potentials (\ref{pot}). $A$ stands for (parity, $l$, $m$).
+
+\emph{Observables} outside the hole are $h(b)=\int h_{ab}b^{ab}$ with $b$ smooth, of compact support in $\Out$, and $\dv b=0$: they do not see the gauge. The \emph{physical part} of a static pair is the family $w^A(t-t';y,y')$, $l\ge2$, of two-point functions of $\phi^A$ in $W_2$ (different $A$ are uncorrelated by $O(3)$ invariance). For real $\om$ let
+\begin{equation}\label{psi}
+\begin{aligned}
+\psi_b&=e^{i\om y}+\mathsf r\,e^{-i\om y}\ (y\to-\infty),&\psi_b&=\mathsf t\,e^{i\om y}\ (y\to\infty),\\
+\psi_c&=e^{-i\om y}+\tilde{\mathsf r}\,e^{i\om y}\ (y\to\infty),&\psi_c&=\mathsf t\,e^{-i\om y}\ (y\to-\infty)
+\end{aligned}
+\end{equation}
+be the solutions of $-\psi''+V\psi=\om^2\psi$ for waves from the past horizon and from infinity, and $\Gamma_l(M\om)=|\mathsf t|^2$. \emph{Unruh's state} is given by
+\begin{equation}\label{wU}
+w_U=\sum_{j=b,c}\int\frac{d\om}{4\pi\om}\,N_j(\om)\,\psi_j(y)\overline{\psi_j(y')}\,e^{-i\om(t-t')},\quad N_b=\frac1{1-e^{-8\pi M\om}},\quad N_c=[\om>0],
+\end{equation}
+and by no fluctuations of mass and angular momentum: $\dl M=\dl J=0$. (This is the full two-point function. $W_2$ contains its symmetric part, and this part is meant when $w_U$ is called the physical part of a pair. The antisymmetric part is one half of the commutator, the same in every state.) ($[\,\cdot\,]$ is $1$ if the condition holds, else $0$.) The state of Hartle and Hawking is the same with $N_c$ replaced by $N_b$; its physical part is called $w_\HH$. As $N_j(\om)/\om\ge0$ and $N_j(\om)+N_j(-\om)=1$, both are positive and have the canonical commutator; the integrals converge at $\om=0$ by Lemma~\ref{modes}.
+
+\subsection{Theorems}
+\begin{theorem}[rate outside the hole]\label{T1}
+\textup{(i)} There are static pairs in the harmonic gauge on $\Out\times\Out$ that are equal to their mirror images.
+\textup{(ii)} There is a static pair on $\Out\times\Out$ that is Unruh's state on the observables.
+\textup{(iii)} For every static pair $W$ on $\Out\times\Out$ or on a collar in $r>2M$, with physical part $w$,
+\begin{equation}\label{half}
+\Phi(T[W])=\frac12\sum_A\,\partial_t\partial_{y'}\bigl(w^A-w^A\circ\Theta\bigr)\Big|_{x=x'},
+\end{equation}
+one half of the classical flux of the state minus its mirror image. If the physical part is $w_U$, then $\Phi(T[W])=-\lambda_2/M^2$.
+\end{theorem}
+\begin{theorem}[the source]\label{T2}
+There is exactly one number $c_0$ with $D^aT_{ab}[W]=0$ for all static pairs. With it $T[W]$ does not depend on $\ell$. A local covariant conserved symmetric tensor $t$ on Ricci flat metrics that scales like $T$, $t[\lambda^2g]=\lambda^{-2}t[g]$, is zero. If a length is allowed in the subtraction, further constants are possible; none of them changes $\Phi(T[W])$.
+\end{theorem}
+\begin{theorem}[the horizon]\label{T3}
+There are $r_0<2M$ and static pairs $W^\HH$ and $W^U$, on $\Out\times\Out$ and on a collar around $r=2M$ in $N$, with the following properties.
+\textup{(i)} $W^\HH$ is in the harmonic gauge, equal to its mirror image, regular also at the bifurcation sphere, and is the state of Hartle and Hawking on the observables.
+\textup{(ii)} $W^U$ is Unruh's state on the observables, and $W^U-W^\HH=(D,0)$ with $D$ smooth on $N\times N$.
+\textup{(iii)} Around every radius $r_1>r_0$, also around $r_1=2M$, there is a collar on which $D$ can be replaced by a smooth static $D'$ with the same physical part such that $W^\HH+(D',0)$ is in the harmonic gauge.
+\textup{(iv)} $T[W^U]$ is smooth, conserved, static and spherically symmetric on $N$, and $\Phi(T[W^U])=-\lambda_2/M^2$ for all $r>r_0$.
+\end{theorem}
+\begin{theorem}[the mass]\label{T4}
+The equation $G_1[k]=8\pi T[W^U]$ has spherically symmetric solutions on $N$, smooth across $\Hp$. Up to gauge they are exactly \textup{(\ref{main})} with $a'=-4\pi r^2T_v{}^v$, $p'=4\pi r\,T_{rr}$. If $W^U$ is replaced by another static pair with the same physical part, or $h$ by $h+KX$ with $X$ linear in $h$ and with smooth static correlations $\ev{Xh}$ and $\ev{XX}$, then $m$ changes by a function of $r$ only.
+\end{theorem}
+Without the condition on $X$ the last statement is false, in the classical theory as well: a correlation that grows linearly in time changes the rate.
+
+\section{Algebra of the source}\label{sec:alg}
+In this section $D=(D_2,D_1)$ is a \emph{smooth static pair}: smooth, with (P2) and (P3), but without (P1). The difference of two static pairs is one, and $T[W]-T[W']=T[W-W']$, where $T[D]$ is (\ref{mean}) computed with $D$. We write $\ev{hh}$, $\ev{\cb c}$ for $D_2,D_1$. Every identity below is a linear statement on the derivatives of $D$ at $x=x'$ or, where integrals over $r$ occur, at $t=t'$.
+\begin{lemma}\label{cons}
+$D^aT_{ab}[D]=0$.
+\end{lemma}
+\begin{proof}
+The action is invariant under diffeomorphisms, so $\int\cE^{ab}(g')(\Lie_Xg')_{ab}=0$ for vector fields $X$ of compact support. At second order in $g'=g+sh$ this is $\int\cE_2^{ab}[h,h](\Lie_Xg)_{ab}=-\int\cE_1^{ab}[h](\Lie_Xh)_{ab}$. By (P2) the mean of the right side is $-\frac\nu2\int\ev{(\Kb\cb)^{ab}(\Lie_XKc)_{ab}}$. For the ghost term put $S=\Kb\cb$. Then $D_aS^{ab}=\Box\cb^b=0$ and
+\[
+\int(\Lie_cS)^{ab}(\Lie_Xg)_{ab}=-\int S^{ab}(\Lie_c\Lie_Xg)_{ab}=-\int S^{ab}(\Lie_XKc)_{ab}-\int S^{ab}(K[c,X])_{ab},
+\]
+and the last integral is $-2\int D_aS^{ab}[c,X]_b=0$. So $\int8\pi T^{ab}(\Lie_Xg)_{ab}=\frac\nu2\int\ev{S^{ab}(\Lie_XKc)_{ab}}-\frac\nu2\int\ev{S^{ab}(\Lie_XKc)_{ab}}=0$.
+\end{proof}
+\begin{lemma}[the ghosts cancel]\label{ghost}
+Let $D$ contain only parts with $l\ge2$, and let $h'=h-KY$ be the part of $h$ in Regge and Wheeler's gauge. Then
+\begin{equation}\label{red}
+8\pi T[D]=-\ev{\cE_2[h',h']}+G_1[Z],\qquad Z=\ev{\Lie_Yh'+\tfrac12\Lie_Y\Lie_Yg},
+\end{equation}
+$Z$ is a smooth static tensor, and $\ev{h'h'}=(\Rop\otimes\Rop)d$, where $d$ is the physical part of $D$, written for the functions $\Psi$.
+\end{lemma}
+\begin{proof}
+Let $\chi_s$ be the flow of $Y$ at the time $s$. Then $\chi_s^*(g+sh')=g+sh+s^2(\Lie_Yh'+\frac12\Lie_Y\Lie_Yg)+O(s^3)$. The order $s^2$ of $\cE(\chi_s^*g')=\chi_s^*\cE(g')$ is
+\begin{equation}\label{covar}
+\cE_2[h,h]+\cE_1[Z]=\cE_2[h',h']+\Lie_Y\cE_1[h'],\qquad\cE_1[h']=\cE_1[h].
+\end{equation}
+$Yh$ is unique, so $Y(Kc)=c$. By (P2) $\ev{G_1[h](x)\,Y(x')}=\frac\nu2\ev{\Kb\cb(x)\,(YKc)(x')}=\frac\nu2\ev{\Kb\cb(x)\,c(x')}$. Hence $\ev{\Lie_Y\cE_1[h']}=\frac\nu2\ev{\Lie_c(\Kb\cb)}$, which cancels the ghost term in (\ref{mean}). This is (\ref{red}). In the same way $\ev{G_1[h'](x)\,h'(x')}=\frac\nu2\ev{\Kb\cb(x)\,(Kc-KYKc)(x')}=0$, so $\ev{h'h'}$ solves $G_1=0$ in both arguments, and (Q1) applies. The expansion of a smooth bitensor in spherical harmonics converges with all derivatives.
+\end{proof}
+\begin{lemma}[the constant]\label{const}
+The statements of Theorem~\textup{\ref{T2}} hold.
+\end{lemma}
+\begin{proof}
+\emph{(a) The defects of the parametrix are smooth and local.} Near the diagonal the commutator function $\Delta_i$ is, up to a constant and the factor $\sgn(t-t')$, the jump of $U_i/\sigma+V_i\ln\sigma$ between $\sigma+i0$ and $\sigma-i0$. Let $\Lambda$ be one of the local operations that give zero on $(\Delta_2,\Delta_1)$, that is $G_{1,x}(\cdot)_2-\frac\nu2\Kb_xK_{x'}(\cdot)_1$ or $\Box(\cdot)_1$; for the first one use (\ref{ward}) and (\ref{G1}). Applied to the parametrix it gives $\Lambda H=A\,\sigma^{-k}+B\ln(|\sigma|/\ell^2)$ with an integer $k\ge1$ and smooth local $A,B$, where $4\pi^2B=\Lambda V$. For $x\ne x'$ the corresponding jump vanishes. So $B=0$ inside the light cone, and $A$ vanishes on the light cone of $x'$ together with its first $k-1$ derivatives.
+
+$B$ is smooth and zero inside the cone, so all its derivatives vanish on the cone and at its tip. Hence $B\ln(|\sigma|/\ell^2)$ is smooth, and all its derivatives vanish at $x=x'$. For $A$ use normal coordinates $\mathsf X$ around $x'$, in which $\sigma=\eta(\mathsf X,\mathsf X)$. Comparing powers of $s$ on the rays $\mathsf X=s\mathsf n$, $\mathsf n$ null, one sees that every homogeneous part $p$ of the Taylor series of $A$ vanishes on the real null cone with its first $k-1$ derivatives. In four dimensions the quadric $\{\sigma=0\}$ is irreducible, and its real points are Zariski dense in it. So $\sigma$ divides $p$; as $d\sigma\ne0$ away from the tip, the quotient vanishes on the cone with its first $k-2$ derivatives, and by induction $\sigma^k$ divides $p$. By Borel's theorem $A=\sigma^ke+A_0$ with a smooth $e$ and an $A_0$ that vanishes to infinite order at the tip and to order $k$ on the cone; then $\sigma^{-k}A_0$ is smooth and vanishes to infinite order at the tip. Hence $\Lambda H$ is smooth near the diagonal, and its derivatives at $x=x'$ are those of $e$: polynomials in the curvature and its derivatives, homogeneous in the dimension, without $\ln\ell$. The cut-off in $n$ changes this only at a prescribed high order.
+
+\emph{(b) The divergence.} Let $u_i=W_i-H_i$. The proof of Lemma~\ref{cons} shows that $D^aT_{ab}[u]$ is linear in the derivatives at $x=x'$ of the defects of $u$ in (P2). These are minus the defects of $H$, because $W$ satisfies (P2). By (a) $q_b:=D^aT_{ab}[u]$ is a local covariant vector of dimension $(\text{length})^{-5}$, a polynomial in the Weyl tensor $C$ and its derivatives ($g$ is Ricci flat), and no orientation is used. Terms linear in $C$ contain three derivatives; in every contraction with one free index a trace or, after commuting derivatives, a divergence of $C$ occurs, so they reduce to quadratic terms. For these, $C^{cdef}D_bC_{cdef}=\frac12D_b|C|^2$, and $\mathsf q_b=C^{cdef}D_cC_{bdef}$ satisfies $2\mathsf q_b=\frac12D_b|C|^2$ by Bianchi's identity; the other contractions vanish with $D^aC_{abcd}=0$ or reduce to these two. Cubic terms have dimension six or more. So $q_b=q_0D_b|C|^2$ with a number $q_0$, and $T[u]-q_0\,g|C|^2$ is conserved. The constant is unique, because $|C|^2$ is not constant.
+
+\emph{(c) The length $\ell$.} A change of $\ell$ adds a multiple of $(V_2,V_1)$ to $u$. As $B=0$ to all orders at $x=x'$, this pair satisfies (P2) there to all orders. So its contribution to $T$ is a conserved local symmetric tensor of dimension $(\text{length})^{-4}$. Such a tensor is a combination of $g_{ab}|C|^2$ and $C_{acde}C_b{}^{cde}=\frac14g_{ab}|C|^2$, terms linear in $C$ being reducible as before. It is conserved only if it is zero.
+
+\emph{(d) Free constants.} The same count shows that a conserved local tensor with the scaling of $T$ is zero. (This needs polynomials. The variation of $\int D_a|C|^{1/2}\,D^a|C|^{1/2}$ is conserved and has the same scaling, and its trace $\frac12\Box|C|$ is not zero. Terms of this kind are static and invariant under $\Theta$ as well, so they do not change the flux.) If a length $\ell$ is allowed, there are $\ell^{-4}g_{ab}$ (a cosmological constant, which we set to zero), $\ell^{-2}G_{ab}=0$, and from dimension six on tensors with positive powers of $\ell$, for example the variation of $\int C_{ab}{}^{cd}C_{cd}{}^{ef}C_{ef}{}^{ab}$, known as the counterterm at two loops \cite{GS}. On the Schwarzschild metric all of them are invariant under time shifts and under $\Theta$. So they have no component $(t,r)$ and do not contribute to $\Phi$.
+\end{proof}
+\begin{lemma}[$l=0$ and $l=1$ carry no flux]\label{low}
+Let $D$ contain only parts with $l\le1$, on a collar with $J\subset(2M,\infty)$. Then $\Phi(T[D])=0$.
+\end{lemma}
+\begin{proof}
+Let $S=\Kb\cb$ and choose $r_1\in J$.
+
+\emph{$l=1$, even parity.} $h=(h_{ab}Y_{1m},\,j_aD_AY_{1m},\,r^2\kappa\,\Omega_{AB}Y_{1m})$. A vector field with components $Y_aY_{1m}$, $Y_1D_AY_{1m}$ removes $j$ and $\kappa$ if $Y_a=j_a-r^2\partial_a\eta$, $\eta=Y_1/r^2$, and $(r-2M)\partial_r\eta+\eta=fj_r/r-\kappa/2$. This is an ordinary differential equation in $r$ at fixed $t$, with the homogeneous solutions $\eta=\al(t)/(r-2M)$. For $h=KY$ with this $\eta$ one finds $h'_{rr}=-6Mr\,\al/(r-2M)^3$. So $\al$ is fixed by the condition $h'_{rr}(t,r_1)=0$. This gauge is reached by exactly one $Y=Yh$, built from derivatives and integrals over $r$ with static coefficients, and $Y(Kc)=c$. The proof of Lemma~\ref{ghost} applies. Now $\ev{h'h'}=0$, because every solution is $KY$ by (Q1). So $8\pi T[D]=G_1[Z]$ with $Z$ static, and (\ref{noflux}) applies.
+
+\emph{$l=0$.} $Y^r$ removes the angular part of $h$, and $Y^t$ with $Y^t(t,r_1)=0$ removes $h_{tr}$. Now $Y(Kc)=c-\al\xi$ with $\al(t)=c^t(t,r_1)$. Only $h'_{tt},h'_{rr}$ are left, and for $h=Kc$ one has $h'=K(\al\xi)=-2f\dot\al\,dt^2$. (\ref{covar}) holds, and in the proof of Lemma~\ref{ghost} the ghosts cancel except for one term:
+\[
+8\pi T[D]=-\ev{\cE_2[h',h']}+G_1[Z]+\frac\nu2\ev{\Lie_{\al\xi}S} .
+\]
+For a metric without a component $(t,r)$, with $-g'_{tt}=f-sh'_{tt}$, $g'_{rr}=f^{-1}+sh'_{rr}$ and unchanged spheres, one has exactly
+\[
+\cE^{tr}=-\frac1r\,(\partial_tg'_{rr})\,(-g'_{tt})^{-1/2}(g'_{rr})^{-3/2},
+\]
+hence
+\[
+\cE_1^{tr}=-\frac fr\,\partial_th'_{rr},\qquad\cE_2^{tr}=\frac{h'_{tt}}{2f}\,\cE_1^{tr}+\frac{3f^2}{2r}\,h'_{rr}\,\partial_th'_{rr}.
+\]
+The mean of the last term is zero, since $D$ is static and symmetric. By (P2) $\ev{\cE_1^{tr}h'_{tt}}=\frac\nu2\ev{S^{tr}(-2f\dot\al)}$, so $-\ev{\cE_2^{tr}}=\frac\nu2\ev{S^{tr}\dot\al}$. On the other hand $(\Lie_{\al\xi}S)^{tr}=\al\,\partial_tS^{tr}$ (for a density the two terms with $\dot\al$ cancel), with the mean $-\ev{\dot\al S^{tr}}$. The sum is zero.
+
+\emph{$l=1$, odd parity.} $h_{aA}=h_aX_A$. Take the vector field $r^2\eta(t,r)X_A$ with $r^2\partial_r\eta=h_r$, $\eta(t,r_1)=0$. Then $h'_r=0$, $h'_t=r^2\varpi(t,r)$, and $Y(Kc)=c-\al_m\zeta_m$ with the generators $\zeta_m$ of the rotations and $\al_m=\al_m(t)$. Write $g+sh'=g_K-s^2r^2\varpi^2|\zeta|^2dt^2$ with $g_K=g_{ab}dx^adx^b+r^2\Omega_{AB}(dx^A+s\varpi\,\zeta^Adt)(dx^B+s\varpi\,\zeta^Bdt)$ (products with different $m$ have mean zero). The mean over the sphere of $\cE^{tr}(g_K)$ is the variation with respect to $g_{tr}$ of the action integrated over the sphere. At second order this action is a multiple of $\int r^4F_{ab}F^{ab}$ with the only component $F_{tr}=-\partial_r\varpi$; the corresponding stress tensor is proportional to $g_{ab}$ and has no component $(t,r)$. The other part of $g+sh'$ gives $\cE_1$ of a static tensor, which has no flux. The ghost term that is left over is $\frac\nu2\ev{\Lie_{\al_m\zeta_m}S}$, with $(\Lie_{\al_m\zeta_m}S)^{tr}=\al_m\zeta_m(S^{tr})=0$, since $S^{tr}=0$ for odd parity.
+\end{proof}
+\begin{lemma}[classical flux]\label{classflux}
+Let $d$ be a smooth static bisolution of the master equations, written for the canonical fields $\phi^A$, that falls faster than every power of $l$, and let $D'$ be the bisolution of $G_1=0$ that $\Rop\otimes\Rop$ makes of it. Then $\Phi\bigl(-\frac1{8\pi}\cE_2[D']\bigr)=\sum_A\partial_t\partial_{y'}d^{AA}|_{x=x'}$.
+\end{lemma}
+\begin{proof}
+\emph{Odd parity.} Write $h_{aA}=r^2A_aX_A$, $\beta=(l-1)(l+2)$. Then $g+sh=g_K-s^2Z_0$ with $g_K=g_{ab}dx^adx^b+r^2\Omega_{AB}(dx^A+sX^A\!A_adx^a)(dx^B+sX^B\!A_bdx^b)$ and $Z_0=r^2|X|^2A_aA_bdx^adx^b$, whose mean is static, so that $\cE_1[Z_0]$ has no flux. For every metric $g_{ab}$ in two dimensions and every function $r$ the second order part of $\frac1{16\pi}\int R(g_K)$ is, after integration over the sphere and up to divergences,
+\[
+S_2=\frac L{16\pi}\int\Bigl(-\tfrac14r^4F_{ab}F^{ab}-\tfrac12\beta\,r^2A_aA^a\Bigr)\sqrt{-g_2}\,d^2x,\qquad F=dA
+\]
+(Kaluza and Klein; the second term comes from the change of the shape of the spheres, $\int|\Lie_X\Omega|^2=2L\beta$). So $\Phi(-\frac1{8\pi}\cE_2)$ is the component $(t,y)$ of the stress tensor of $S_2$, that is $\frac{L\beta}{16\pi}r^2A_tA_y$. The field equation $D_a(r^4F^{ab})=\beta r^2A^b$ with $\Pi=r^4F_{tr}=\frac12\beta r\Psi$ gives $A_t=-\Pi_y/(\beta r^2)$, $A_y=-\Pi_t/(\beta r^2)$, and
+\[
+\frac{L\beta}{16\pi}\,r^2A_tA_y=\phi_t\phi_y+\partial_t\Bigl(\frac{f\phi^2}{2r}\Bigr),\qquad\phi=\Bigl(\frac{L\beta}{64\pi}\Bigr)^{1/2}\Psi,\quad L\beta=\frac{(l+2)!}{(l-2)!}.
+\]
+In the mean over a static $d$ the last term vanishes.
+
+\emph{Both parities.} Let $\mathbf L=\frac1{16\pi}R\,\epsilon$ with the volume form $\epsilon$, and let $\theta$ be its symplectic potential. Then $\theta(g,\Lie_\xi g)-i_\xi\mathbf L=d\mathbf Q+i_{\mathsf V}\epsilon$ with $\mathsf V^a=\frac1{8\pi}G^a{}_b\xi^b$ \cite{IW}. One more variation around $g+sh$ in the direction $h$ gives, with $G[g]=0$ and $G_1[h]=0$ \cite{HW},
+\[
+i_{B\xi}\,\epsilon=-\tfrac12\,\boldsymbol\om(g;h,\Lie_\xi h)+\tfrac12\,d\boldsymbol\beta[h,h],\qquad B=-\tfrac1{8\pi}\cE_2[h,h],
+\]
+where $\boldsymbol\om$ is the symplectic current and $\boldsymbol\beta$ is local, bilinear and invariant under the isometries that keep the orientation. Both sides are bilinear in the derivatives of solutions at one point, so the identity holds for $D'$. Integrate over the spheres and take the component along $dt$. The term with $\boldsymbol\beta$ gives the time derivative of a static quantity, zero. The symplectic current becomes a closed one-form in $(t,y)$, bilinear and local in the master functions with static coefficients. By (Q2) its integral over $t=\text{const}$ agrees, for all compact data, with the one of the canonical fields. So the two one-forms differ by $d\gamma$ with a local static $\gamma$: integrating by parts one gets this for the $dy$-component, and then the $dt$-component of the rest is local, independent of $y$ and hence zero. Again $\partial_t\gamma$ has mean zero. What remains is, up to a sign that is fixed by the odd case, $\frac12\ev{\phi_t\phi_y-\phi\,\phi_{ty}}=\ev{\phi_t\phi_y}$.
+\end{proof}
+\emph{Remark.} The constant in (Q2) is not needed for the rate. At frequency $\om$ the closed, static and antisymmetric form is a number $C(\om)$ times the Wronskian. The commutator is normalised by the same $C(\om)$, which drops out. One only needs $C(\om)>0$, and this holds because outgoing waves carry positive energy to infinity.
+
+\begin{proof}[Proof of \textup{(\ref{half})}]
+The parametrices are made from the metric without a choice of a direction of time. So $T[W\circ\Theta]=\Theta^*T[W]$, and $W\circ\Theta$ is again a static pair. The component $T_t{}^r$ changes its sign under $\Theta$. Hence $2\Phi(T[W])=\Phi(T[W])-\Phi(T[W\circ\Theta])=\Phi(T[D])$ with the smooth static pair $D=W-W\circ\Theta$. By $O(3)$ invariance $T[D]$ is the sum of the contributions of the parts ($l$, parity) of $D$. For $l\le1$ use Lemma~\ref{low}, for $l\ge2$ Lemma~\ref{ghost}, (\ref{noflux}) and Lemma~\ref{classflux}. On a collar the same holds, since only derivatives at $x=x'$ and integrals over $r\in J$ occur.
+\end{proof}
+
+\section{Static pairs outside the hole, and the rate}\label{sec:out}
+\subsection{Estimates for the modes}
+In this subsection $M=1$, $l\ge2$, $\om>0$, and $I$ is a compact interval of $y$. $C,c>0$ and $p$ depend on $I$ only and may change from line to line.
+\begin{lemma}\label{modes}
+For both parities and $\psi=\psi_b$ or $\psi_c$ on $I$:\\
+\textup{(i)} $|\psi|+|\psi'|\le C(1+l+\om)^p$; \quad\textup{(ii)} $|\psi|+|\psi'|\le Ce^{-cl}$ if $\om\le cl$;\\
+\textup{(iii)} $|\psi|+|\psi'|\le C(1+l)^p\,\om(1+|\ln\om|)$ if $\om\le1$;\\
+\textup{(iv)} $|\mathsf t|^2\le C\om^{3/2}e^{-cl}$ if $\om\le1$, and $|\mathsf t|^2\le Ce^{-cl}$ if $1\le\om\le cl$.
+\end{lemma}
+\begin{proof}
+\emph{Reduction to odd parity.} Let $\beta=(l-1)(l+2)$, $\kappa_0=\beta(\beta+2)/12$ and $\mathcal U=6f/(r(\beta r+6))+\kappa_0$. Then $V^{\rm even}=\mathcal U^2+\mathcal U'-\kappa_0^2$ and $V^{\rm odd}=\mathcal U^2-\mathcal U'-\kappa_0^2$ (Chandrasekhar \cite{Ch}). So $\psi\mapsto\psi'+\mathcal U\psi$ maps solutions for $V^{\rm odd}$ to solutions for $V^{\rm even}$ with the same $\om$. As $\mathcal U\to\kappa_0$ at both ends, it multiplies $e^{\pm i\om y}$ at both ends by $\kappa_0\pm i\om$. So $|\mathsf t|$ is the same for both parities, and it is enough to treat $V=V^{\rm odd}$.
+
+With $\mathsf x=1/r$ one has $V=\mathsf x^2(1-2\mathsf x)(L-6\mathsf x)$, and $dV/d\mathsf x$ is $\mathsf x$ times a quadratic polynomial that is positive at $0$ and negative at $\frac12$. So $V$ has one critical point $y_p$, a maximum, and $3<r_p<3.3$. We treat $\psi_b$; for $\psi_c$ exchange the roles of the two ends.
+
+\emph{(i)} $n(y):=|\psi'|^2+(\om^2-V)|\psi|^2$ satisfies $n'=-V'|\psi|^2$. So $n\le n(\infty)=2\om^2|\mathsf t|^2$ for $y\ge y_p$ and $n\le n(-\infty)\le4\om^2$ for $y\le y_p$. Hence $|\psi'|\le2\om$ where $V\le\om^2$, and $|\psi|\le3$ where $V\le\om^2/2$. Let $\om^2<V(y_p)$ and let $y_-<y_p<y_+$ be the points with $V=\om^2$. On the right the region $\om^2/2\le V\le\om^2$ has $r\le\sqrt{2L}/\om$ and $f\ge\frac13$, so its length is at most $C(1+l)/\om$, and $|\psi(y_+)|\le C(1+l)|\mathsf t|$. On the left $V=f\cdot(L-6/r)/r^2$, where the second factor changes at most by a factor $3$ for $2<r<3.3$. So $f$ changes at most by a factor $6$, and $dy=\frac{r^2}2\,d\ln f$ shows that the length is at most $10$; hence $|\psi(y_-)|\le C(1+\om)$. Between $y_-$ and $y_+$ the function $|\psi|^2$ is convex, so it is at most $C(1+l+\om)^2$ there. If $\om^2\ge V(y_p)$, then $|\psi'|\le2\om$ everywhere and $V>\om^2/2$ only on a set of bounded length. The derivative follows from the equation by interpolation.
+
+\emph{(ii)} Let $I'$ be $I$ enlarged by $1$ on both sides and $V\ge\mathsf mL$ on $I'$. If $\om^2\le\mathsf mL/2$, then $q=|\psi|^2$ satisfies $q''\ge\mathsf mLq$ on $I'$, and comparison with a hyperbolic cosine gives $q\le2e^{-\sqrt{\mathsf mL}}\max_{I'}q$ on $I$.
+
+\emph{(iii)} It is enough to treat $\om\le\om_0$ with a small $\om_0$ that does not depend on $l$. Then $|y_-|\le C(1+\ln(1+l)+|\ln\om|)$, $y_+\ge cl/\om$, and $g:=|\psi|$ satisfies $g''\ge(V-\om^2)g$, so it is convex on $[y_-,y_+]$, with $g'(y_-)\ge-2\om$ and $g(y_+)\le C(1+l)$. Let $a=g(y_-)$. If $a\ge A\,\om(1+\ln(1+l)+|\ln\om|)$ with a large $A$, then $g\ge a/2$ up to $y_p+1$, so $g'(y_p+1)\ge ca$, and by convexity $g(y_+)\ge c\,a\,l/\om$. So in every case $a\le C\om(1+\ln(1+l)+|\ln\om|)$, and by convexity
+\begin{equation}\label{conv}
+g(y)\le a+g(y_+)\,\frac{y-y_-}{y_+-y_-}\le C(1+l)^p\,\om(1+|\ln\om|),\qquad y_-\le y\le y_p+1,
+\end{equation}
+and with another constant on $I$.
+
+\emph{(iv)} The current $\Ima(\bar\psi\psi')=\pm\om|\mathsf t|^2$ is constant. With (ii) this gives $\om|\mathsf t|^2\le Ce^{-2cl}$. For small $\om$ write $\psi_ce^{-i\om t}=e^{-i\om v}\chi(r)$. Here $\chi$ is regular at $r=2$ with $\chi(2)=\mathsf t$, and by the power series in the proof of Lemma~\ref{frob} $|\chi|\ge\frac12|\mathsf t|$ at $r=2+c(1+l)^{-2}$. This point lies in $[y_-,y_p]$ for $\om\le\om_0$. So $|\mathsf t|\le C(1+l)^p\,\om(1+|\ln\om|)$ by (\ref{conv}). The product of the powers $\frac78$ and $\frac18$ of the two bounds for $|\mathsf t|^2$ is the claim.
+\end{proof}
+In the same way $|\psi|^2+|\psi'|^2\le C\om^{3/2}e^{-cl}$ on $I$ for $\om\le1$. We shall use these bounds in the form
+\begin{equation}\label{weight}
+\frac{|\psi|^2+|\psi'|^2+|\mathsf t|^2}{\om\,(e^{8\pi\om}-1)}\le C\,\om^{-1/2}e^{-c(l+\om)}\qquad(\om>0,\ y\in I).
+\end{equation}
+For $\om\ge cl$ the exponential in the denominator is enough. In particular the series (\ref{lam}) converges. Derivatives cost powers of $l$ and $\om$, by the equation.
+
+\subsection{A filter in frequency (Theorem~\ref{T1}(i))}\label{sec:filter}
+Let $\chi_0$ be smooth, even, of compact support and equal to $1$ near $0$, and put
+\begin{equation}\label{filter}
+W^{(N)}_i(t-t';\cdot,\cdot):=\frac1{2\pi}\,\mathrm{PV}\!\!\int\frac{\chi_0(s)}s\,\Delta_i(t-t'-s;\cdot,\cdot)\,ds,\qquad i=1,2.
+\end{equation}
+Here $\Delta_i$ is written as a function of $t-t'$. The integral runs over a compact set, so no bound on the growth of $\Delta_i$ in time is needed. On functions $e^{-i\om t}$ the full two-point function $\frac i2\Delta_i+W_i^{(N)}$ is $N(\om)\,i\Delta_i$ with
+\begin{equation}\label{N}
+N(\om)=\frac12+\frac1{2\pi}\int\chi_0(s)\frac{\sin\om s}s\,ds,\qquad N(\om)+N(-\om)=1,
+\end{equation}
+and $N\to0$ for $\om\to-\infty$, $N\to1$ for $\om\to\infty$, faster than every power.
+\begin{proposition}\label{filt}
+$W^{(N)}$ is a static pair in the harmonic gauge on $\Out\times\Out$, and $W^{(N)}\circ\Theta=W^{(N)}$. Its physical part $w_N$ is \textup{(\ref{wU})} with $N_b$ and $N_c$ replaced by $N$. It contains no fluctuation of the mass or of the angular momentum.
+\end{proposition}
+\begin{proof}
+\emph{Identities.} A filter in $t$ commutes with all operators that are invariant under time shifts. So the $W_i^{(N)}$ solve the two wave equations in both arguments, and $F_xW_2^{(N)}=\nu K_{x'}W_1^{(N)}$ by (\ref{ward}). $O(3)$ invariance is clear. The function $\Delta_i(\tau;x,x')$ is odd under exchange of the two points together with $\tau\to-\tau$, and the reflection $\Theta$ exchanges the retarded and the advanced solution, so it maps $\Delta_i(\tau)$ to $-\Delta_i(\tau)$. As $\chi_0(s)/s$ is odd, $W_i^{(N)}$ is symmetric and equal to its mirror image.
+
+\emph{Short distances.} The wave front set of $\Delta_i$ consists of pairs of light-like covectors on one light ray. In $\Out$ the vector $\partial_t$ is time-like, so on compact sets these covectors satisfy $|\om|\ge c|k|$. In such a cone the filter with the symbol $N$ is a pseudodifferential operator of order zero, because the kernel is smooth outside $s=0$; and for $\om<0$ its symbol falls faster than every power. So the wave front set of $\frac i2\Delta_i+W_i^{(N)}$ contains only covectors with $\om>0$ in the first argument. The local distribution $\frac i2\Delta_i+H_i$ has the same property \cite{Ra,SV}. The difference $W_i^{(N)}-H_i$ is symmetric. Its wave front set is contained in a set that has no element in common with the one obtained by exchanging $x$ and $x'$, so it is empty. This is (P1).
+
+\emph{Physical part.} By (Q2) the physical part of $i\Delta_2$ is the canonical commutator, that is $\sum_j\int\frac{d\om}{4\pi\om}\psi_j\overline{\psi_j'}e^{-i\om(t-t')}$ by completeness of the modes. For $l=0$ the function $m_xm_{x'}\Delta_2$ is constant, because by (\ref{mk}) its derivatives are linear in $G_{1,x}\Delta_2=\frac\nu2\Kb_xK_{x'}\Delta_1$ and $m[Kc]=0$. It is odd under exchange of the points, so it is zero, and the filter keeps it zero. For the angular momentum the argument is the same.
+\end{proof}
+
+\subsection{Unruh's pair outside the hole (Theorem~\ref{T1}(ii))}
+\begin{proposition}\label{UE}
+$W^U_{\Out}:=W^{(N)}+\bigl((\Rop\otimes\Rop)(w_U-w_N),0\bigr)$ is a static pair on $\Out\times\Out$ with the physical part $w_U$, and on the observables it is Unruh's state.
+\end{proposition}
+\begin{proof}
+$N_j-N$ vanishes faster than every power for $|\om|\to\infty$ and is $O(1/|\om|)$ at $\om=0$. With Lemma~\ref{modes} the integral and the sum over $l$ of $(N_j-N)\,\psi_j\overline{\psi_j'}/\om$ converge with all derivatives: for $|\om|\le cl$ by (ii) and (iii), for $|\om|\ge cl$ by (i) and the decay in $\om$. So the added term is smooth. It solves $G_1=0$ in both arguments. This proves the first statement.
+
+Let $b,b'$ be test tensors with $\dv b=\dv b'=0$, and let $W_2$ be the first component of a static pair, $h:=W_2(\cdot,b')$. By (P2) and partial integration $G_1[h]=0$ \emph{exactly}. So (Q1) applies to $h$, and $h(b)$ is determined by the physical part for $l\ge2$ and by the correlations of $\dl M$ and $\dl J$ for $l\le1$, because $(KY)(b)=0$. For $W^U_{\Out}$ the first is $w_U$, a positive functional with the canonical commutator, and the second are zero.
+\end{proof}
+
+\subsection{The rate (Theorem~\ref{T1}(iii))}
+Formula (\ref{half}) was proved in Section~\ref{sec:alg}. Let the physical part be $w_U$. The function $\sum_j\psi_j(y)\overline{\psi_j(y')}$ is real, since it is the spectral kernel of a real operator. With $N_b-N_c=\sgn(\om)/(e^{8\pi M|\om|}-1)$ the difference of $w_U$ and its mirror image is
+\begin{equation}\label{diff}
+w_U-w_U\circ\Theta=\int_0^\infty\frac{d\om}{\pi\om}\,\frac{\Ima\bigl[\psi_b(y)\overline{\psi_b(y')}\bigr]\,\sin\om(t-t')}{e^{8\pi M\om}-1},
+\end{equation}
+a smooth function by (\ref{weight}). The Wronskian gives $\Ima[\psi_b\overline{\psi_b'}]=-\om\Gamma_l$, where the prime is the derivative. So $\partial_t\partial_{y'}$ of (\ref{diff}) at $x=x'$ is $-\frac1\pi\int_0^\infty\om\,\Gamma_l(M\om)\,(e^{8\pi M\om}-1)^{-1}d\om$. One half of this, summed over the two parities, $l\ge2$ and $2l+1$ values of $m$, is $-\lambda_2/M^2$. This proves Theorem~\ref{T1}.\qed
+
+\smallskip
+\emph{A second way.} $W^{(N)}$ is its own mirror image, so $\Phi(T[W^{(N)}])=0$. Hence the flux of $W^U_{\Out}$ is the classical flux of the smooth function $w_U-w_N$, which gives the same integral. Nothing is used about the subtraction except that it has no preferred direction of time.
+
+\section{Other gauges, and the effective action}\label{sec:gauge}
+\begin{proposition}[linear covariant gauges]\label{alpha}
+Let $\al\ne0$, and let the gauge-fixing term in \textup{(\ref{action})} be $-\frac1{32\pi\al}\int F_aF^a$. Then there are static pairs on $\Out\times\Out$ with \textup{(P2)}, \textup{(P3)}, with a short-distance singularity that is local and has no direction of time, and with the physical part $w_U$. For every such pair and every local subtraction that has no direction of time $\Phi(T)=-\lambda_2/M^2$.
+\end{proposition}
+\begin{proof}
+The field equation is now $G_1[h]=\frac1{2\al}\Kb F[h]$, and the divergence of the equation with a source gives $F_x\Delta_2^\al=\al\nu K_{x'}\Delta_1$. Let $\Delta_{1,\mathsf m}$ be the commutator function of $-\Box+\mathsf m^2$ on covectors and $\mathfrak D:=\partial\Delta_{1,\mathsf m}/\partial\mathsf m^2$ at $\mathsf m=0$, so that $\Box_x\mathfrak D=\Delta_1$. Then
+\begin{equation}\label{Dal}
+\Delta_2^\al=\Delta_2+(\al-1)\,\nu\,K_xK_{x'}\mathfrak D .
+\end{equation}
+(Green functions, parametrices and identities of this kind for gravitons in all linear covariant gauges are in Fr\"ob and Taslimi Tehrani \cite{FT}, which we know only by its abstract.) Indeed, applied to the corresponding retarded functions the operator $\frac1{16\pi}(G_1-\frac1{2\al}\Kb F)$ gives $\frac1{32\pi}(1-\frac1\al)\nu\Kb_xK_{x'}$ of the ghost function from the first term, and the negative of this from the second. It follows that
+\[
+G_{1,x}\Delta_2^\al=\tfrac1{2\al}\Kb_xF_x\Delta_2^\al=\tfrac\nu2\,\Kb_xK_{x'}\Delta_1:
+\]
+\emph{the identity} (P2) \emph{does not contain $\al$}. Apply the filter (\ref{filter}) to $\Delta_2^\al$. The result is static, satisfies (P2) and is its own mirror image. Its singular part differs from $H_2$ by $(\al-1)\nu K_xK_{x'}$ acting on the derivative with respect to $\mathsf m^2$ of the parametrix of $-\Box+\mathsf m^2$, which is a smooth local multiple of $\ln|\sigma|$ up to smooth terms; the argument with wave front sets in Proposition~\ref{filt} is unchanged. The physical part is $w_N$, because $K_xK_{x'}$ does not contribute. Add $(\Rop\otimes\Rop)(w_U-w_N)$. Section~\ref{sec:alg} uses only (P2), (P3) and the symmetry of the subtraction, so (\ref{half}) holds, and the rest is as before.
+\end{proof}
+The local values of $T$ do depend on the representation: if $D$ is the difference of two pairs with the same physical part, then $T[D]=G_1[Z]/8\pi$ for the parts with $l\ge2$ by Lemma~\ref{ghost}.
+
+\begin{proposition}[effective action]\label{eff}
+Let $\Gamma[g;h,\cb,c]=S^{(2)}[g;h]-\frac1{32\pi}\int F_aF^a+\int\cb^aF_a[\Lie_cg]$, where $S^{(2)}[g;h]$ is the part of $\frac1{16\pi}\int R(g+h)$ of second order in $h$ on an arbitrary metric $g$. Let $T^\Gamma$ be the mean of the stress tensor $\frac2{\sqrt{-g}}\,\delta\Gamma/\delta g_{ab}$ (with $h_{ab},\cb^a,c^a$ fixed) on a Ricci flat $g$, renormalised with \textup{(\ref{had})} and a multiple of $g|C|^2$ fixed by conservation. Then $T^\Gamma[W]=T[W]$ for static pairs in the harmonic gauge.
+\end{proposition}
+\begin{proof}
+$S^{(2)}[g+\dl g;h]$ is the part of $\frac1{16\pi}\int R(g+\dl g+h)$ that is quadratic in $h$. So its variation is $-\frac1{16\pi}\int\cE_2^{ab}[h,h]\,\dl g_{ab}$. The variation of the ghost term through $\Lie_cg$ gives the ghost term of (\ref{mean}). What remains is
+\[
+-\tfrac1{32\pi}\int\dl(\sqrt{-g}g^{ab})F_aF_b-\tfrac1{16\pi}\int F^a\,\dl F_a[h]+\int\cb^a\,\dl F_a[Kc]+\int\dl(\sqrt{-g})\,\cb^a\,\Box c_a ,
+\]
+where $\dl F_a$ is the variation of the operator. For a smooth pair with $F_xD_2=\nu K_{x'}D_1$ and $\Box D_1=0$ one has $\ev{F_aF_b}=\nu\Box_{x'}D_1=0$, and the last term is zero. Moreover $-\frac1{16\pi}\ev{F^a\dl F_a[h]}=-\frac\nu{16\pi}\ev{\cb^a\dl F_a[Kc]}$, computed with $D_1$. As $\nu=-16\pi$ and the mean of $\cb(x)c(x')$ is $-D_1$, this cancels the third term. For $W-H$ in place of $D$ the same sum is, by the argument in part (a) of the proof of Lemma~\ref{const}, local of dimension $(\text{length})^{-4}$, so a multiple of $g|C|^2$. Both tensors are conserved, so they are equal.
+\end{proof}
+So $T$ is the renormalised effective stress tensor in the sense of \cite{AFO}, as far as we can judge from the texts named in Section~\ref{sec:lit}.
+
+\section{The Riemannian Schwarzschild manifold}\label{sec:riem}
+Let $\mathcal X=\R^2\times S^2$ with $g_E=f\,d\tau^2+f^{-1}dr^2+r^2d\Omega^2$, $r\ge2M$, $\tau$ of period $8\pi M$. This metric is complete, Ricci flat and real-analytic, also at the \emph{bolt} $\{r=2M\}$, and $|\mathrm{Riem}|\le Cr^{-3}$. Put $\nabla^*\nabla=-\Box$ and $\Lich h_{ab}=\nabla^*\nabla h_{ab}-2R_{acbd}h^{cd}$. $\Lich$ commutes with the trace and with the trace reversal, $F[\Lich h]=\nabla^*\nabla F[h]$ and $\Lich Kc=K\nabla^*\nabla c$. We need Green functions of $\frac1{32\pi}\Lich\hb$ and of $\nabla^*\nabla$ on covectors. Tensors are expanded in the frequencies $\om_n=n/4M$, $n\in\mathbb Z$, in $l$, parity, and the behaviour under $\tau\to-\tau$.
+
+\emph{Hardy's inequality.} For tensors of compact support $\int|h|^2r^{-2}dV\le4\int|\nabla h|^2dV$. For functions of $r$, $\int_{2M}^\infty u^2dr=-2\int(r-2M)uu_r\,dr$, so $\int u^2dr\le4\int(r-2M)^2u_r^2dr\le4\int r^2fu_r^2dr$; and $\bigl|d|h|\bigr|\le|\nabla h|$. Let $\mathcal H$ be the completion in the norm $\int|\nabla h|^2$. It lies in $L^2(r^{-2}dV)$.
+
+\emph{Vanishing.} (V) \emph{If $Y$ is a smooth tensor, $\nabla^*\nabla Y=0$ and $Y\in L^2(dV)+L^2(r^{-2}dV)$, then $Y=0$.} With a cut-off $\chi(r/R)$ one has $\int\chi^2|\nabla Y|^2\le4\int|d\chi|^2|Y|^2\to0$. So $|Y|$ is constant, and only the constant zero lies in this space.
+
+\subsection{The zero modes}
+By Riesz' theorem $\nabla^*\nabla:\mathcal H\to\mathcal H^*$ is invertible on covectors; this gives the ghost function $\mathcal G_1$. For the metric perturbation the form $\int\langle\nabla h,\nabla h'\rangle-2\mathrm{Riem}(h,h')$ is $\langle(1-\mathcal C)h,h'\rangle_{\mathcal H}$ with $\mathcal C$ self-adjoint and compact, because $\mathrm{Riem}=O(r^{-3})$ and by Hardy's and Rellich's theorems. So the only obstacle to an inverse is the kernel, on every part of $\mathcal H$ that is invariant under the symmetries. The negative direction found by Gross, Perry and Yaffe \cite{GPY} (static, $l=0$) is no obstacle.
+\begin{lemma}\label{kernel}
+$\{h\in\mathcal H:\Lich h=0\}$ is spanned by the three tensors $D_aD_b[(r-M)\hat x_i]$, $i=1,2,3$, where $\hat x$ is the unit vector on the sphere.
+\end{lemma}
+These are $\frac12KX_i$ with $X_i=d[(r-M)\hat x_i]$, which tends to the translation $e_i$ for $r\to\infty$. They are static, have $l=1$ and even parity, and describe a displacement of the hole. (Compare \cite{AAD,AA} on mode stability and rigidity of Hermitian instantons, a class that contains $g_E$; we do not use these papers.)
+\begin{proof}
+Let $h$ be in the kernel; it is smooth. $\tr h$ is harmonic and in $L^2(r^{-2}dV)$, so $\tr h=0$ by (V). $F[h]$ is in $L^2$ with $\nabla^*\nabla F[h]=0$, so $F[h]=0$. Hence $G_1[h]=0$ by (\ref{G1}), and (Q1) applies for $r>2M$. For $n=0$ the equations are of Fuchs' type at $r=\infty$, with the exponents of flat space, $r^{l'}$ and $r^{-l'-1}$ for Cartesian components with orbital number $l'$, possibly with powers of $\ln r$; in $\mathcal H$ only $r^{-l'-1}$ is possible. For $n\ne0$ $h$ falls exponentially.
+
+\emph{$l\ge2$.} The master functions are built covariantly from $h$, so they are bounded, and $\Psi'=d\Psi/dy\to0$ at the bolt $y\to-\infty$. They satisfy $-\Psi''+(\om_n^2+V)\Psi=0$. At infinity $\Psi$ grows at most like a power of $\ln r$, so it falls like $r^{-l}$ or exponentially. Then $\int|\Psi'|^2+(\om_n^2+V)|\Psi|^2dy=0$ and $V>0$ give $\Psi=0$. So $h=KY$ with $Y=Yh$ smooth and growing at most like a power of $\ln r$, and $\nabla^*\nabla Y=-F[KY]=0$. For $l\ge2$ the exponents of $Y$ have $l'\ge1$, so $Y$ falls, and $Y=0$ by (V).
+
+\emph{$n\ne0$, $l\le1$.} The parts with $\dl M$, $\dl J$ have $n=0$. So $h=KY$, and after subtracting a Killing field $Y$ has the frequency $n$. $Y$ is smooth at the bolt, since $Y$ and its curl satisfy a linear system along curves whose coefficients and source (made from $KY$) are smooth. If $Y$ grew like $e^{|\om_n|r}r^kY_0$, then $KY$ would grow like the symmetric product of $Y_0$ with a covector that is not zero, and this is not zero. So $Y$ falls, and $Y=0$ by (V).
+
+\emph{$n=0$, $l=1$, even parity.} $h=KY$ for $r>2M$. As $\partial_\tau Y$ is a Killing field with $l=1$ and even parity, it is zero, and $Y$ is static. If $Y$ is odd in $\tau$, the exponents are $r,r^{-2}$; the first is excluded by $h\to0$, so $Y=0$ by (V). If $Y$ is even in $\tau$, the exponents are $(r^0,r^{-1})$ and $(r^2,r^{-3})$; $r^2$ is excluded, because no quadratic vector field on flat space is a Killing field. So $Y\to a^ie_i$, and by (V) there is at most one such $Y$ for each $a$. It exists: $\varphi_i=(r-M)\hat x_i$ is smooth and harmonic on $\mathcal X$, since $(r^2f)'=2(r-M)$. So $X_i=d\varphi_i$ satisfies $\nabla^*\nabla X_i=0$, and $KX_i=2DD\varphi_i=O(Mr^{-2})$ is free of trace and divergence and lies in $\mathcal H$. It is not zero, because $g_E$ has no such Killing field.
+
+\emph{$n=0$, $l=1$, odd parity.} $h=\dl J\,h_J+K(\eta(r)\zeta+c\tau\zeta)$ with a rotation $\zeta$, and $h\to0$ gives $c=0$. $\nabla^*\nabla(\eta\zeta)=0$ is $(r^4f\eta')'=0$, so $h_{rA}$ is a multiple of $b/(r^2f)$, which is singular at the bolt unless $b=0$. $h_{\tau A}\propto\dl J/r$ must vanish at the bolt, so $\dl J=0$.
+
+\emph{$n=0$, $l=0$.} If $h$ is odd in $\tau$, then $h=K(\eta(r)\partial_\tau)$. The static solutions of $\nabla^*\nabla Y=0$ of this form are $Y_\tau=a+b/r$; smooth at the bolt is only a multiple of $f$, the Killing field, so $h=0$. If $h$ is even, then $h=\dl M\,\partial_Mg_E+K(X^r\partial_r)+cK(\tau\partial_\tau)$. For $r\to\infty$ the angular part gives $X^r=o(r)$, and then $h_{\tau\tau}\to2c=0$. At the bolt $h_{\tau\tau}=O(f)$ gives $X^r=2\dl M+x_1(r-2M)+\dots$, and at $r=2M$
+\[
+f^{-1}h_{\tau\tau}=x_1-\dl M/M,\qquad f\,h_{rr}=x_1+\dl M/M .
+\]
+For a smooth invariant tensor these two are equal, so $\dl M=0$. (This is the conical singularity of a wrong period.) So $h=K(X^r\partial_r)$ with $\nabla^*\nabla(X^r\partial_r)=0$, falling at infinity, and it is zero by (V).
+\end{proof}
+
+\subsection{Green functions}
+\begin{proposition}\label{green}
+There are symmetric bitensors $\mathcal G_2$ and $\mathcal G_1$ on $\mathcal X\times\mathcal X$, invariant under the isometries $\tau\to\tau+s$, $O(3)$ and $\tau\to-\tau$, real-analytic for $x\ne x'$, that are elementary solutions of $\frac1{32\pi}\Lich\hb$ and $\nabla^*\nabla$, with $F_x\mathcal G_2=\nu K_{x'}\mathcal G_1$, $\nu=-16\pi$.
+\end{proposition}
+\begin{proof}
+Let $s_0$ be the part $n=0$, $l=1$, even parity, even in $\tau$. On its complement the kernel is zero and $(1-\mathcal C)^{-1}$ gives $\mathcal G_2$. For $h=\mathcal G_2J$ with $J$ of compact support $F[h]\in L^2$ and $-16\pi\,\mathcal G_1K^*J\in\mathcal H$, with $K^*J=-2\dv J$ the adjoint of $K$, solve the same equation, so they agree by (V).
+
+On $s_0$ (for one $m$) let $\mathcal V_2$ be the space of solutions of $\Lich h=0$ on $r>2M$. There are $4$ radial functions, so $\dim\mathcal V_2=8$, and Green's formula for the pair $(h,\hb')$ defines a symplectic form $\varsigma$ on it. Let $\mathcal V_1$ be the space of solutions of $\nabla^*\nabla c=0$: $2$ functions, dimension $4$, with the form $\varsigma_1$. Let ``reg'' and ``dec'' denote the subspaces of solutions that are smooth at the bolt or fall at infinity. By the exponents $\dim\mathcal V_2^{\rm dec}=4$ and $\dim\mathcal V_1^{\rm dec}=2$. The operators $1-\mathcal C$ and $\nabla^*\nabla$ have index zero, and the index is $\dim({\rm reg})+\dim({\rm dec})-\dim\mathcal V$; so $\dim\mathcal V_2^{\rm reg}=4$, $\dim\mathcal V_1^{\rm reg}=2$. All four subspaces are isotropic, hence Lagrangian. $\mathcal V_1^{\rm reg}\cap\mathcal V_1^{\rm dec}=0$ by (V). Green's formula applied to $K(\chi c)$ with a cut-off $\chi$ gives $\varsigma(Kc,h)=\mathrm{const}\cdot\varsigma_1(c,F[h])$, $\mathrm{const}\ne0$.
+
+Let $\mathcal I:=K\mathcal V_1^{\rm dec}$. It has dimension $2$, since there is no Killing field in $s_0$, and it is isotropic because $F[Kc]=0$. Its orthogonal space is $\mathcal I^\perp=\{h:F[h]\in\mathcal V_1^{\rm dec}\}$, of dimension $6$. $\mathcal V_2^{\rm reg}\cap\mathcal I=0$: if $Kc$ is smooth at the bolt, so is $c$. The image of $\mathcal V_2^{\rm reg}\cap\mathcal I^\perp$ in $\mathcal I^\perp/\mathcal I$ (dimension $4$) is Lagrangian. Choose a Lagrangian complement of it, and let $\mathcal V_2^{\rm out}$ be its preimage in $\mathcal I^\perp$. Then $\mathcal V_2^{\rm out}$ is Lagrangian, $\mathcal I\subset\mathcal V_2^{\rm out}\subset\mathcal I^\perp$ and $\mathcal V_2^{\rm out}\cap\mathcal V_2^{\rm reg}=0$. Make the same choice for all $m$. Let $\mathcal G_2$ be on $s_0$ the symmetric Green function made of $\mathcal V_2^{\rm reg}$ for the smaller and $\mathcal V_2^{\rm out}$ for the larger radius. For $h=\mathcal G_2J$ the function $F[h]$ lies in $\mathcal V_1^{\rm dec}$ for large $r$ and is smooth at the bolt. So it is the solution that $\mathcal G_1$ gives, and the gauge identity holds.
+
+The sum of the two parts satisfies the equations with the full delta distribution in both arguments. So it is smooth and analytic off the diagonal.
+\end{proof}
+With $\mathcal V_2^{\rm dec}$ in place of $\mathcal V_2^{\rm out}$ the zero modes would appear. The price of the exchange is that $\mathcal G_2$ may grow with $r$ in this one partial wave. In real time this is the free motion of the hole as a whole; its correlations grow with $t-t'$ but are static in our sense, and this is all we need.
+
+\section{Across the horizon}\label{sec:hor}
+\subsection{The pair of Hartle and Hawking (Theorem~\ref{T3}(i))}
+\emph{Definition.} Near a point $x=x'$ let $u_i:=\mathcal G_i-H_i^E$ with the Riemannian version $H_i^E$ of (\ref{had}); it is real-analytic and invariant, also at the bolt. For $r>2M$ put $\tau=it$. As the metric is static and analytic, the mean of the boundary values of $H_i^E$ from the two sides of the real $t$-axis is $H_i$, and $u_i$ becomes a smooth function of $t-t'$. At $\tau=\tau'$ and different places $\mathcal G_i$ is analytic in $\tau-\tau'$. So the values and the first time derivatives at $t=t'$ of ``$\mathcal G_i$ minus $W_i^{(N)}$'' are smooth. Let $\delta W_i$ be the solution of the two wave equations in $x$ and $x'$ on $\Out\times\Out$ with these data, and $W_i^0:=W_i^{(N)}+\delta W_i$. $\delta W_i$ is static, since $(\partial_t+\partial_{t'})\delta W_i$ has zero data. The relation $F_x\delta W_2=\nu K_{x'}\delta W_1$ holds, since the difference of the two sides has zero data: near $t=t'$ the relation holds by analytic continuation. $W^0$ is equal to its mirror image, because $\mathcal G_i$ is invariant under $\tau\to-\tau$. So $W^0$ is a static pair in the harmonic gauge.
+
+\emph{At the horizon.} Near the bolt $\rho(r)(\cos\frac\tau{4M},\sin\frac\tau{4M})$, with a suitable function $\rho$, are analytic coordinates; an imaginary value of the second one gives the Kruskal coordinates. $\mathcal G_i$ is analytic for $x\ne x'$ and $u_i$ near the diagonal, also over the bolt. So, by compactness of the spheres, the pair continues for all angles to $x,x'$ in a neighbourhood $|\mathsf U|,|\mathsf V|<\dl$ of the bifurcation sphere in Kruskal's manifold ($\mathsf U,\mathsf V$ are the Kruskal coordinates, see below), near the diagonal as $H_i+u_i$, and by the invariance under time shifts to a collar around $\Hp$. The identities hold by continuation. In $\Out$ this is again $W^0$: the part of the neighbourhood that lies in $\Out$ is the domain of dependence of its points with $t=0$, and there both functions solve the wave equations in both arguments and have the same data at $t=t'=0$.
+
+\emph{Physical part.} Let $\gamma(\tau;y,y')$, $0<\tau<8\pi M$, be the two-point function of a master field $\phi^A$ in $\mathcal G_2$. With $\mathcal A=-\partial_y^2+V$ it solves $\partial_\tau^2\gamma=\mathcal A\gamma$ in both arguments, is bounded at both ends, has the period $8\pi M$, and at $\tau=0$ it has the jump that belongs to the canonical commutator, because its singular part is the one of $\Delta_2$, and by (Q2). As $\mathcal A\ge0$ has no bounded solution of $\mathcal A\Psi=0$,
+\[
+\gamma=\frac{\cosh\bigl((4\pi M-\tau)\mathcal A^{1/2}\bigr)}{2\mathcal A^{1/2}\sinh(4\pi M\mathcal A^{1/2})},
+\]
+and at $\tau=it$ this is $w_\HH$.
+
+\emph{Mass and angular momentum.} $W^0$ need not be a state. By the argument in the proof of Proposition~\ref{filt} $c_M:=\ev{m(x)m(x')}$ and $c_J:=\ev{J_m(x)J_m(x')}$ are constants in $W^0$, where $J_m$ is the gauge-invariant angular momentum of the part $l=1$ of odd parity. But nothing prevents $c_M<0$; the heat capacity of the hole is negative. We remove both. Put
+\begin{equation}\label{hats}
+\cM:=\frac2M\,g,\qquad\cJ:=\Bigl(\frac1r-\frac{r^2}{8M^3}\Bigr)\,2\,dt\,X^{(m)}_Adx^A,\qquad X^{(m)}_A=\eps_A{}^BD_BY_{1m}.
+\end{equation}
+Scaling gives $\Lie_{v\partial_v+r\partial_r}g+M\partial_Mg=2g$, that is $\frac2r\,dv^2=\cM-\frac1MK(v\xi+r\partial_r)$. So $\cM$ is the change of the mass by one unit, written in another gauge. $\cJ$ differs from the change $\frac2r\,dt\,X_Adx^A$ of $g$ to a Kerr metric by $K$ of a multiple of $t$ times a rotation. Both solve $F=0$ and $G_1=0$. Both are smooth on the whole Kruskal manifold:
+\[
+\frac1r-\frac{r^2}{8M^3}=-f\,\frac{r^2+2Mr+4M^2}{8M^3},\qquad f\,dt=-\frac{4M^2}r\,e^{-r/2M}\,(\mathsf U\,d\mathsf V-\mathsf V\,d\mathsf U),
+\]
+where $\mathsf U\mathsf V=(1-\frac r{2M})e^{r/2M}$. Now define
+\begin{equation}\label{WHH}
+W^\HH:=W^0-\Bigl(c_M\,\cM\otimes\cM+\tilde c_J\sum_m\cJ\otimes\cJ,\,0\Bigr),
+\end{equation}
+with $\tilde c_J$ the multiple of $c_J$ for which $\ev{J_mJ_m}$ becomes zero. This is a static pair in the harmonic gauge, equal to its mirror image and as regular as $W^0$. On observables it is $w_\HH$ for $l\ge2$ and zero for $l\le1$, by the argument in the proof of Proposition~\ref{UE}. So it is a positive functional, the state of Hartle and Hawking with $\dl M=\dl J=0$. \emph{It is a state only after this subtraction.} (As $\cE(g+sg)=0$, the first subtracted term does not even contribute to $T$.) This proves (i).
+
+\subsection{A power series at the horizon}
+Let $M=1$, $\mathsf x=r-2$, $n_l=1+l+\om$, $l\ge2$, $\om>0$.
+\begin{lemma}\label{frob}
+There are $\rho_1,C,p>0$ such that for all $0<\rho\le\rho_1$ and both parities:\\
+\textup{(i)} the function $\chi(r)$ in $\psi_ce^{-i\om t}=e^{-i\om v}\chi(r)$ is analytic for $|\mathsf x|<\rho$, and $|\chi|\le C|\mathsf t|\,e^{Cn_l\sqrt\rho}$ there;\\
+\textup{(ii)} there is a covector field $Y$, equal to $e^{-i\om v}$ times a function of $r$ and the angles, analytic in $r$ for $|\mathsf x|<\rho$ and continuous in $\om$, with
+\[
+\Box Y=-F\bigl[\Rop(\psi_ce^{-i\om t})\bigr],\qquad|Y|\le C_\rho\,n_l^p\,|\mathsf t|\,e^{Cn_l\sqrt\rho}.
+\]
+\end{lemma}
+\begin{proof}
+$\chi$ satisfies $f\chi''+(f'-2i\om)\chi'-(V/f)\chi=0$ with $\chi(2)=\mathsf t$. For the covector use the components $Y=e^{-i\om v}(Y_v\,Y_{lm},\ Y_r\,Y_{lm},\ Y_1D_AY_{lm}+Y_2X_A)$ in the coordinates $(v,r)$. A calculation with the Christoffel symbols of $-f\,dv^2+2\,dv\,dr+r^2d\Omega^2$ gives
+\begin{align}
+(\Box Y)_v&=fY_v''+\Bigl(\frac{2f}r-2i\om\Bigr)Y_v'-\Bigl(\frac L{r^2}+\frac{2i\om}r\Bigr)Y_v-i\om f'\,Y_r,\label{boxv}\\
+(\Box Y)_r&=fY_r''+\Bigl(2f'+\frac{2f}r-2i\om\Bigr)Y_r'+(\dots)Y_r-\frac2{r^2}Y_v+\frac{2L}{r^3}Y_1,\nonumber
+\end{align}
+and for the components on the sphere the coefficient of the first derivative is $f'-2i\om+O(f)$. (In the first line a term $-(\frac12f''+f'/r)Y_v$ has dropped out, because $\frac12f''+f'/r=0$.) So both problems have the form
+\[
+f\,Z''+(\mathsf A(r)-2i\om)Z'+\mathsf C(r)Z=s,\qquad|\mathsf C|\le Cn_l^2,
+\]
+with coefficients that are analytic for $|\mathsf x|\le1$, uniformly in $l$ and $\om$, and with $\mathsf A(2)$ diagonal, with the entries $\kappa=f'(2)=\frac12$ for $\chi$, and $(0,2\kappa,\kappa,\kappa)$ for $(Y_v,Y_r,Y_1,Y_2)$.
+
+For $Z=\sum Z_k\mathsf x^k$ the coefficient of $\mathsf x^k$ in line $i$ is $(k+1)(k\kappa+\mathsf A_i(2)-2i\om)Z_{i,k+1}$ plus terms with $Z_j$, $j\le k$. For $(i,k)\ne(v,0)$ the first factor has at least the modulus $(k+1)\max(k,1)\kappa\ge\frac12(k+1)^2\kappa$. In the exceptional line put $Y_{v,1}=0$, $Y_{r,0}=Y_{1,0}=Y_{2,0}=0$ and $Y_{v,0}=-s_{v,0}\,(\frac L4+i\om)^{-1}$; this is possible and harmless for $\om\to0$, because $L>0$. So a formal solution exists, and
+\begin{equation}\label{rec}
+|Z_{k+1}|\le\frac C{(k+1)^2}\Bigl(|s_k|+\sum_{j\le k}(n_l^2+j^2)|Z_j|\Bigr).
+\end{equation}
+Let $\mathsf S=\sup_k|s_k|\rho^k$ and $b_k=\max_{j\le k}|Z_j|\rho^j$, $\rho\le\frac12$. If $C\rho$ is small, (\ref{rec}) gives $b_{k+1}\le\bigl(1+C'\rho\,n_l^2(k+1)^{-2}\bigr)b_k+C'\mathsf S(k+1)^{-2}$. As $\prod_j(1+a^2/j^2)=\sinh(\pi a)/(\pi a)\le e^{\pi a}$, all $b_k$ are at most $C(b_0+\mathsf S)e^{C''n_l\sqrt\rho}$. So the series converges for $|\mathsf x|<\rho$, and it is bounded in this way for $|\mathsf x|\le\rho/2$. This is (i), with $s=0$, $b_0=|\mathsf t|$ and another name for $\rho$. In (ii) $s$ is a differential operator with coefficients that are polynomials in $l$ and $\om$, applied to $\chi$; use (i) and Cauchy's estimates on a slightly larger disc.
+\end{proof}
+
+\subsection{Unruh's pair (Theorem~\ref{T3}(ii), (iii))}
+$N_c-N_b=-\sgn(\om)/(e^{8\pi M|\om|}-1)$. So the two states differ only in the waves from infinity, and
+\begin{equation}\label{d}
+d:=w_U-w_\HH=-\int_0^\infty\frac{d\om}{2\pi\om}\,\frac{\Rea\bigl[\psi_c(y)\overline{\psi_c(y')}\,e^{-i\om(t-t')}\bigr]}{e^{8\pi M\om}-1} .
+\end{equation}
+In the coordinates $(v,r)$ the functions $\psi_ce^{-i\om t}=e^{-i\om v}\chi$ are smooth across $\Hp$. Fix $\rho$ in Lemma~\ref{frob} so small that $2C\sqrt\rho$ is smaller than half the constant $c$ in (\ref{weight}) for one fixed interval $I$, and let $r_0=2M(1-\rho/4)$. By (\ref{weight}) and Lemma~\ref{frob}(i) near the horizon, and by (\ref{weight}) on compact subsets of $\Out$, the integrand of (\ref{d}) is at most $C\om^{-1/2}e^{-c(l+\om)/2}$, with all derivatives in $v$ and $r$. So $d$, summed with the spherical harmonics, is smooth on $N\times N$. The coefficients of $\Rop$ are smooth across $\Hp$. Put
+\begin{equation}\label{WU}
+D:=(\Rop\otimes\Rop)d,\qquad W^U:=W^\HH+(D,0).
+\end{equation}
+$D$ is smooth on $N\times N$, static, invariant under $O(3)$, and solves $G_1=0$ in both arguments. So $W^U$ is a static pair with the physical part $w_U$ and without fluctuations of mass and angular momentum: on observables it is Unruh's state. This is (ii).
+
+\emph{Harmonic gauge on collars.} For $r_1=2M$ let $Y_\om$ be the covector field of Lemma~\ref{frob}(ii), for each partial wave. By (\ref{weight}) and the choice of $\rho$
+\[
+D':=-\int_0^\infty\frac{d\om}{2\pi\om}\,\frac{\Rea\bigl[h_\om\otimes\overline{h_\om}\bigr]}{e^{8\pi M\om}-1},\qquad h_\om=\Rop(\psi_ce^{-i\om t})+KY_\om,
+\]
+summed over the partial waves with the normalisation of (Q2), converges with all derivatives on a collar around $r=2M$. It is static and has the same physical part, and $F[h_\om]=0$, $G_1[h_\om]=0$, so $P\overline{h_\om}=0$. For $r_1\ne2M$ solve the linear ordinary differential equations $\Box Y_\om=-F[\Rop(\psi_ce^{-i\om t})]$ with zero data at $r_1$. Then $|Y_\om|\le Cn_l^pe^{Cn_l|r-r_1|}$ times the size of the source, and the same works for $|r-r_1|$ small. As $W^\HH$ is in the harmonic gauge, this is (iii). The estimate explains why we stop at collars: far from $r_1$ this choice of $Y_\om$ may grow faster in $l$ than the integrand falls.
+
+\subsection{The source at the horizon (Theorem~\ref{T3}(iv))}
+$T[W^U]=T[W^\HH]+T[(D,0)]$, and $T[(D,0)]=-\frac1{8\pi}\cE_2[D]$ is smooth on $N$. For $W^\HH$ let $T_E$ be the same local expression, formed with $\mathcal G_i-H_i^E$ on $\mathcal X$. It is a real-analytic tensor on $\mathcal X$, also at the bolt, and invariant under the isometries. So
+\[
+T_E=\mathsf a\,f\,d\tau^2+\mathsf b\,f^{-1}dr^2+\mathsf c\,r^2d\Omega^2,\qquad\mathsf a-\mathsf b=O(f),
+\]
+with analytic functions $\mathsf a,\mathsf b,\mathsf c$ of $r$, also at $r=2M$: an invariant analytic function near the bolt is an analytic function of $\rho^2$, that is of $r$, and at the bolt an invariant tensor is a multiple of the metric of the normal plane. With $\tau=it$ and $dt=dv-dr/f$ this becomes
+\begin{equation}\label{THH}
+-\mathsf a\,f\,dv^2+2\mathsf a\,dv\,dr+\frac{\mathsf b-\mathsf a}f\,dr^2+\mathsf c\,r^2d\Omega^2,
+\end{equation}
+which is smooth in a neighbourhood of $\Hp$ in $N$ and has no flux. Together with the terms in (\ref{WHH}), which are smooth, this shows that $T[W^\HH]$ is smooth across $\Hp$ (make $r_0$ larger if necessary, so that $\mathsf a,\mathsf b,\mathsf c$ are analytic for $r>r_0$). $T[W^U]$ is conserved by Lemma~\ref{const} and by continuation, static, and $O(3)$ invariant. So $r^2T_v{}^r$ is constant in $r$, and by Theorem~\ref{T1} it has the value $-\lambda_2/(4\pi M^2)$. This proves (iv).
+
+\emph{Check at the horizon.} There is a second way to the number, without the mirror image. $T[W^\HH]$ has no flux, so $\Phi(T[W^U])$ is the classical flux of $d$. At $r=2M$ $\psi_ce^{-i\om t}=\mathsf t\,e^{-i\om v}$, and each partial wave gives $\ev{\phi_v\phi_v}=-\frac1{2\pi}\int_0^\infty\om\,\Gamma_l\,(e^{8\pi M\om}-1)^{-1}d\om$. This is the same number, from the waves from infinity instead of those from the past horizon. Since $T_v{}^r=T_{vv}$ at $r=2M$, $16\pi M^2\,T_{vv}=-\lambda_2/M^2$ on $\Hp$: the hole shrinks because negative energy flows in.
+
+\section{The mass}\label{sec:mass}
+\begin{proof}[Proof of Theorem \textup{\ref{T4}}]
+Let $T=T[W^U]$. A spherically symmetric $k$ is brought to the form $k=(\frac{2m}r-2pf)dv^2+2p\,dv\,dr$ by a vector field $Y^v\partial_v+Y^r\partial_r$: $Y^r$ removes the angular part and $Y^v$ the component $k_{rr}$. What is left is a $Y^v(v)$, which changes $p$ only. This $k$ is the first variation of $-e^{2\psi}(1-\frac{2\mu}r)dv^2+2e^\psi dv\,dr+r^2d\Omega^2$ with $\mu=M+s^2m$, $\psi=s^2p$, for which $G_v{}^r=2\mu_v/r^2$, $G_v{}^v=-2\mu_r/r^2$, $G_{rr}=2\psi_r/r$. So three components of $G_1[k]=8\pi T$ are
+\begin{equation}\label{ode}
+m_v=4\pi r^2T_v{}^r,\qquad m_r=-4\pi r^2T_v{}^v,\qquad p_r=4\pi r\,T_{rr} .
+\end{equation}
+The first two are compatible, because the $v$-component of $\dv T=0$ is $\partial_v(r^2T_v{}^v)+\partial_r(r^2T_v{}^r)=0$. $T$ is static, and $4\pi r^2T_v{}^r=-\lambda_2/M^2$ by Theorem~\ref{T3}. So $m$ and $p$ exist, are smooth on $N$, and have the form (\ref{main}). The rest $G_1[k]-8\pi T$ is conserved and has only a part $x(v,r)\Omega_{AB}$; the $r$-component of its divergence gives $x=0$.
+
+\emph{Change of the representation.} Let $W'$ be another static pair with the same physical part and $D=W'-W^U$. For $l\ge2$ $T[D]=G_1[Z]/8\pi$ with a static $Z$ by Lemma~\ref{ghost}; for $l\le1$ $T[D]$ has no flux by Lemma~\ref{low}, also for $r\le2M$, because it is static and conserved and so $r^2T_v{}^r$ is constant in $r$. So by (\ref{ode}) $m$ changes by a function of $r$ only. If $h$ is replaced by $h+KX$, then as in (\ref{covar}) $\ev k$ changes by $\ev{\Lie_Xh+\frac12\Lie_X\Lie_Xg}$. This is static under the stated condition, so its contribution to $m$ depends on $r$ only.
+\end{proof}
+The horizon of the mean metric, the place where $r=2\mu$, is at $r=2M+2s^2m(v,2M)$. To this order it moves inwards at the rate $2\lambda_2/M^2$. The solution $k$ of (\ref{intro}) can be brought to the harmonic gauge by a further $KY$, which does not change $m$.
+
+\section{Null infinity}\label{sec:inf}
+The balance law of \cite{BP} gives the same rate at infinity, for a class of states that need not be static. For a wave $\phi$ on the line let $E[\phi;\Sigma]=\int_\Sigma A\,dv-B\,du$ with $A=\phi_v^2+\frac14V\phi^2$, $B=\phi_u^2+\frac14V\phi^2$.
+\begin{proposition}\label{inf}
+Let $\Sigma_0$ be a space-like surface from $\Hp$ to future null infinity, which it reaches at $u=u_0$. Let a state have the physical part $w$ with $w-w_U$ equal to $\sum_ks_k\phi_k\otimes\phi_k$, $s_k$ real, where the $\phi_k=(\phi_k^A)$ are solutions that are $C^2$ up to $\Hp$ and up to null infinity in the future of $\Sigma_0$, and
+\[
+\mathcal N:=M\sum_k|s_k|\sum_AE[\phi_k^A;\Sigma_0]<\infty .
+\]
+Let the mean Bondi mass of second order be defined by $M_2'(u)=-\sum_A\ev{(\partial_u\phi^A)^2}$ at null infinity, with the vacuum $-1/(4\pi(u-u')^2)$ of null infinity subtracted. Then
+\[
+\Bigl|M_2(u)-M_2(u_0)+\frac{\lambda_2}{M^2}(u-u_0)\Bigr|\le\frac{\mathcal N}M\qquad\text{for all }u\ge u_0 .
+\]
+\end{proposition}
+\begin{proof}
+The wave equation is $4\phi_{uv}+V\phi=0$ with $V=V(\frac{v-u}2)$, so $A_u+B_v=0$. On $\Hp$ and at null infinity $V\phi^2$ does not contribute. For $\Sigma_1$ in the future of $\Sigma_0$ therefore
+\[
+E[\phi;\Sigma_0]=\int\phi_v^2\,dv\Big|_{\Hp}+E[\phi;\Sigma_1]+\int_{u_0}^{u_1}\phi_u^2\,du\Big|_{\infty},
+\]
+and $\int_{u_0}^\infty\phi_u^2\,du\le E[\phi;\Sigma_0]$. In Unruh's state (\ref{wU}) and $|\mathsf t|^2+|\tilde{\mathsf r}|^2=1$ give at null infinity
+\[
+\partial_u\partial_{u'}w_U\to-\frac1{4\pi(u-u'-i0)^2}+\frac1{2\pi}\int_0^\infty\frac{\om\,\Gamma_l(M\om)\cos\om(u-u')}{e^{8\pi M\om}-1}\,d\om .
+\]
+So $M_2'=-\lambda_2/M^2$ there. For the other state the difference is at most $\sum_k|s_k|\sum_A\int\phi_u^2\,du\le\mathcal N/M$.
+\end{proof}
+The law $M_2'=-\sum_A\ev{(\partial_u\phi^A)^2}$ is Bondi's law, with $\frac1{32\pi}\int N_{AB}N^{AB}=\sum_A(\partial_u\phi^A)^2$ for the news $N_{AB}$ \cite{MP}, carried over to the quantum field as in \cite{BP}. By itself it is a definition of $M_2$. Theorem~\ref{T4} shows that the mean metric near the hole has the same rate. No theorem here connects $m(v,r)$ and $M_2(u)$ for states that are not static.
+
+\section{Remarks}\label{sec:rem}
+\emph{(1) Validity in time.} The mass function in (\ref{main}) is linear in $v$. For the time $v$ the change of the mass is $\hbar\lambda_2v/M^2$, which has to be small against $M$. A statement about a time in which the mass changes by a fixed fraction would need a bound for all higher orders, or a theory of gravitons on a slowly changing metric. The second is not available in the present form: such a metric is not Ricci flat, and then the linearised equations are not consistent by themselves.
+
+\emph{(2) What depends on the representation.} The functions $a(r)$ and $p(r)$, and with them the relation between the size of the horizon and the mass at infinity, depend on the static pair and on the gauge. We did not compute them. In the partial wave $l=1$ the pair of Section~\ref{sec:riem} may grow with $r$, so nothing can be said about their behaviour for $r\to\infty$. The trace of $T$ depends on the state; we make no use of it.
+
+\emph{(3) Other backgrounds.} The filter (\ref{filter}) works on every static vacuum region, and so does the argument with the mirror image. Lemmas~\ref{ghost} and \ref{low} use the decomposition into partial waves. For the Kerr metric $\partial_t$ is not time-like near the hole, and $\Theta$ must be combined with a reflection of the angle.
+
+\emph{(4) Open.} Unruh's pair in the harmonic gauge on all of $\Out$ (Berndtson \cite{Be} separated the linearised equations on the Schwarzschild metric in this gauge); a positive Hadamard state for the metric perturbation on all of $N$, for which \cite{HK} is the natural starting point; the values of $T$; holes formed by a collapse. For a scalar field Gralla, Mizuno and Salamat \cite{GMS} study how the state after a collapse tends to Unruh's.
+
+\section{The number, and the program}\label{sec:num}
+The program \texttt{check\_source.py} in the repository of this preprint needs only the standard library of Python. Its parts 1 to 4 use exact rational arithmetic: (1) the formulas (\ref{odd}) and (\ref{even}) solve all ten linearised vacuum equations, tested for $l=2,3$ at $r=3M$, at $r=2M$ and at $r=1.9M$; (2) the identity (\ref{covar}) for arbitrary polynomial perturbations and vector fields; (3) Lemma~\ref{classflux} for $l=2,3$, both parities, at $r=3M$ and $r=2M$, from the Einstein tensor of the full metric, integrated over the sphere, with the constant in (Q2); (4) equations (\ref{boxv}), and the properties of $\cM$ and $\cJ$. These are tests at single points and not proofs. Every part contains a wrong formula that has to be recognised.
+
+Part 5 computes $\lambda_2$ in floating-point arithmetic, without rigorous error bounds. Two computations with different step sizes, matching radii, frequency intervals, numbers of nodes and highest $l$ agree up to the relative difference $10^{-6}$ and give
+\begin{equation}\label{num}
+\lambda_2=3.83674\cdot10^{-6}.
+\end{equation}
+Page \cite{Pa13} prints $0.000\,003\,836$ and estimates the accuracy of his calculations as ``about four or five digits''. He adds that not all of the printed digits may be significant. The relative difference is $1.9\cdot10^{-4}$, less than one unit of the last printed digit. For light the program gives $3.363855\cdot10^{-5}$, and Page prints $0.000\,033\,638$. No theorem of this paper depends on these values.
+
+\section{Search, status}\label{sec:search}
+\emph{Search.} On 31 December 2026 we looked through these lists of INSPIRE by title and read the abstracts of what was close: the papers that cite \cite{AFO,AO,JMO,CCH,IZ,HK}; titles with ``graviton'', ``gravitational perturbations'' or ``linearized gravity'' together with words for black holes, horizons, stress tensors, vacuum, quantisation and back-reaction; titles on states for linearised gravity since 2018; and titles on canonical energy, news and the Bondi mass in connection with evaporation. In the public repository OpenRSI-Foundation/physics-commons we read the titles with the word ``graviton''. We found no construction of a static pair for the metric perturbation and the ghosts on the Schwarzschild metric, no proof that the source is regular at the horizon, and no formula like (\ref{half}). Zenodo, HAL, hexagonmath.org, MathSciNet, zbMATH, theses, and GitHub outside this repository were not searched, and the full texts of \cite{AFO,AO} were not available to us. So this is not a claim that there is no earlier work.
+
+\emph{Status.} This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant. AI tools were used for assistance in all parts of this work: finding and writing the proofs, the program, the literature search, the internal checks and the text. The author takes responsibility for the content.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}
+\bibitem{AbF} L.~R.~W.~Abramo, F.~Finelli, Back reaction of gravitational radiation on the Schwarzschild black hole, Gen. Rel. Grav. 33 (2001) 339, arXiv:gr-qc/9907102.
+\bibitem{AFO} B.~Allen, A.~Folacci, A.~C.~Ottewill, The renormalized graviton stress-energy tensor in curved vacuum space-times, Phys. Rev. D 38 (1988) 1069.
+\bibitem{AO} B.~Allen, A.~C.~Ottewill, Gauge independence in Hadamard renormalization, Phys. Rev. D 46 (1992) 861.
+\bibitem{AA} L.~Andersson, B.~Araneda, Infinitesimal rigidity of Hermitian gravitational instantons, arXiv:2601.17206.
+\bibitem{AAD} L.~Andersson, B.~Araneda, M.~Dahl, Mode stability of Hermitian instantons, SIGMA 21 (2025) 022, arXiv:2410.21210.
+\bibitem{BDM} M.~Benini, C.~Dappiaggi, S.~Murro, Radiative observables for linearized gravity on asymptotically flat spacetimes and their boundary induced states, J. Math. Phys. 55 (2014) 082301, arXiv:1404.4551.
+\bibitem{Be} M.~V.~Berndtson, Harmonic gauge perturbations of the Schwarzschild metric, thesis, arXiv:0904.0033.
+\bibitem{BBCP} E.~Bianchi, M.~Brandsema, K.~Czuprynski, D.~E.~Paraizo, Minimum lifetime of a black hole, Phys. Rev. D 114 (2026) 126017, arXiv:2605.03922.
+\bibitem{BP} E.~Bianchi, D.~E.~Paraizo, On radiative fluxes and Coulombic charges in the balance law for black hole evaporation, arXiv:2603.13120.
+\bibitem{BFR} R.~Brunetti, K.~Fredenhagen, K.~Rejzner, Quantum gravity from the point of view of locally covariant quantum field theory, Commun. Math. Phys. 345 (2016) 741, arXiv:1306.1058.
+\bibitem{CCH} P.~Candelas, P.~Chrzanowski, K.~W.~Howard, Quantization of electromagnetic and gravitational perturbations of a Kerr black hole, Phys. Rev. D 24 (1981) 297.
+\bibitem{CS} P.~Candelas, D.~W.~Sciama, Irreversible thermodynamics of black holes, Phys. Rev. Lett. 38 (1977) 1372.
+\bibitem{IL} A.~Canli, Slow loss of mass of a black hole by light: approximate solutions of the semiclassical Einstein equation with the free electromagnetic field, preprint, 2026, \url{https://github.com/arhancanli/quantavane-slow-evaporation-by-light}.
+\bibitem{I} A.~Canli, Slow evaporation of a black hole after a prescribed spherical collapse: approximate solutions of the semiclassical Einstein equation up to null infinity, preprint, version 2.0, 30 December 2026, \url{https://github.com/arhancanli/quantavane-slow-evaporation-flat}.
+\bibitem{Ch} S.~Chandrasekhar, The mathematical theory of black holes, Oxford University Press, 1983.
+\bibitem{CD} S.~M.~Christensen, M.~J.~Duff, Quantizing gravity with a cosmological constant, Nucl. Phys. B 170 (1980) 480.
+\bibitem{FH} C.~J.~Fewster, D.~S.~Hunt, Quantization of linearized gravity in cosmological vacuum spacetimes, Rev. Math. Phys. 25 (2013) 1330003, arXiv:1203.0261.
+\bibitem{FT} M.~B.~Fr\"ob, M.~Taslimi Tehrani, Green's functions and Hadamard parametrices for vector and tensor fields in general linear covariant gauges, Phys. Rev. D 97 (2018) 025022, arXiv:1708.00444.
+\bibitem{Ge} C.~G\'erard, Hadamard states for linearized gravity on spacetimes with compact Cauchy surfaces, Commun. Math. Phys. 405 (2024) 145, arXiv:2311.11043.
+\bibitem{GMoW} C.~G\'erard, M.~Molodyk, M.~Wrochna, Hadamard states for linearized gravity on asymptotically flat spacetimes, arXiv:2610.31214.
+\bibitem{GMW} C.~G\'erard, S.~Murro, M.~Wrochna, Wick rotation of linearized gravity in Gaussian time and Calder\'on projectors, Ann. Henri Poincar\'e 26 (2025) 4461, arXiv:2204.01094.
+\bibitem{GW} C.~G\'erard, M.~Wrochna, IR-fixed Euclidean vacuum for linearized gravity on de Sitter space, arXiv:2405.00866.
+\bibitem{GL} M.~R.~R.~Good, E.~V.~Linder, Planckian gravitons from an imaginary-time clock, Class. Quantum Grav. 43 (2026) 175005, arXiv:2606.01052.
+\bibitem{GS} M.~H.~Goroff, A.~Sagnotti, The ultraviolet behavior of Einstein gravity, Nucl. Phys. B 266 (1986) 709.
+\bibitem{GMS} S.~E.~Gralla, M.~Mizuno, S.~Salamat, Universality of the Unruh state, arXiv:2612.17146.
+\bibitem{GPY} D.~J.~Gross, M.~J.~Perry, L.~G.~Yaffe, Instability of flat space at finite temperature, Phys. Rev. D 25 (1982) 330.
+\bibitem{HK} D.~H\"afner, C.~K.~M.~Klein, The Unruh state for bosonic Teukolsky fields on subextreme Kerr spacetimes, arXiv:2602.09796.
+\bibitem{HH} J.~B.~Hartle, S.~W.~Hawking, Path-integral derivation of black-hole radiance, Phys. Rev. D 13 (1976) 2188.
+\bibitem{Ha} S.~W.~Hawking, Particle creation by black holes, Commun. Math. Phys. 43 (1975) 199.
+\bibitem{HoS} D.~Hochberg, S.~V.~Sushkov, Black hole in thermal equilibrium with a spin-2 quantum field, Phys. Rev. D 53 (1996) 7094, arXiv:gr-qc/9601045.
+\bibitem{HW} S.~Hollands, R.~M.~Wald, Stability of black holes and black branes, Commun. Math. Phys. 321 (2013) 629, arXiv:1201.0463.
+\bibitem{HWZ} S.~Hollands, R.~M.~Wald, V.~G.~Zhang, Entropy of dynamical black holes, Phys. Rev. D 110 (2024) 024070, arXiv:2402.00818.
+\bibitem{TV} G.~'t~Hooft, M.~Veltman, One-loop divergencies in the theory of gravitation, Ann. Inst. H. Poincar\'e A 20 (1974) 69.
+\bibitem{IZ} C.~Iuliano, J.~Zahn, Canonical quantization of Teukolsky fields on Kerr backgrounds, Phys. Rev. D 108 (2023) 125017, arXiv:2307.07467.
+\bibitem{IW} V.~Iyer, R.~M.~Wald, Some properties of the Noether charge and a proposal for dynamical black hole entropy, Phys. Rev. D 50 (1994) 846, arXiv:gr-qc/9403028.
+\bibitem{JMO} B.~P.~Jensen, J.~G.~McLaughlin, A.~C.~Ottewill, One-loop quantum gravity in Schwarzschild space-time, Phys. Rev. D 51 (1995) 5676, arXiv:gr-qc/9412075.
+\bibitem{Kl} C.~K.~M.~Klein, The Teukolsky scalar as a gateway for quantizing gravity on rotating black holes, J. Phys. Conf. Ser. 3177 (2026) 012140, arXiv:2509.00978.
+\bibitem{MP} K.~Martel, E.~Poisson, Gravitational perturbations of the Schwarzschild spacetime: a practical covariant and gauge-invariant formalism, Phys. Rev. D 71 (2005) 104003, arXiv:gr-qc/0502028.
+\bibitem{Mon} V.~Moncrief, Gravitational perturbations of spherically symmetric systems. I. The exterior problem, Ann. Phys. 88 (1974) 323.
+\bibitem{MoP} A.~Mondal, K.~Prabhu, Perturbative semiclassical entropy of dynamical black holes, arXiv:2603.02320.
+\bibitem{NP} A.~Negro, S.~P.~Patil, Hadamard regularization of the graviton stress tensor, Phys. Rev. D 111 (2025) 045009, arXiv:2403.16806.
+\bibitem{Pa76} D.~N.~Page, Particle emission rates from a black hole: massless particles from an uncharged, nonrotating hole, Phys. Rev. D 13 (1976) 198.
+\bibitem{Pa13} D.~N.~Page, Time dependence of Hawking radiation entropy, JCAP 09 (2013) 028, arXiv:1301.4995.
+\bibitem{Ra} M.~J.~Radzikowski, Micro-local approach to the Hadamard condition in quantum field theory on curved space-time, Commun. Math. Phys. 179 (1996) 529.
+\bibitem{RW} T.~Regge, J.~A.~Wheeler, Stability of a Schwarzschild singularity, Phys. Rev. 108 (1957) 1063.
+\bibitem{SV} H.~Sahlmann, R.~Verch, Microlocal spectrum condition and Hadamard form for vector-valued quantum fields in curved spacetime, Rev. Math. Phys. 13 (2001) 1203.
+\bibitem{Yo} J.~W.~York, Dynamical origin of black-hole radiance, Phys. Rev. D 28 (1983) 2929.
+\bibitem{Ze} F.~J.~Zerilli, Effective potential for even-parity Regge--Wheeler gravitational perturbation equations, Phys. Rev. Lett. 24 (1970) 737.
+\end{thebibliography}
+\end{document}
